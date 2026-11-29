@@ -1,0 +1,789 @@
+classes.dex Lce;
+
+METHOD a (Landroid/content/Context; Ljava/lang/String;)I
+0000: const/4 v0, 0
+0002: if-eqz v4, +02dh
+0006: sget v1, Landroid/os/Build$VERSION;->SDK_INT I
+000a: const/16 v2, 33
+000e: if-ge v1, v2, +01ah
+0012: const-string v1, "android.permission.POST_NOTIFICATIONS"
+0016: invoke-static v1, v4, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence; Ljava/lang/CharSequence;)Z
+001c: move-result v1
+001e: if-eqz v1, +012h
+0022: new-instance v4, Lka6;
+0026: invoke-direct v4, v3, Lka6;-><init>(Landroid/content/Context;)V
+002c: iget-object v3, v4, Lka6;->b Landroid/app/NotificationManager;
+0030: invoke-static v3, La36;->c(Landroid/app/NotificationManager;)Z
+0036: move-result v3
+0038: if-eqz v3, +003h
+003c: return v0
+003e: const/4 v3, -1
+0040: return v3
+0042: invoke-static Landroid/os/Process;->myPid()I
+0048: move-result v0
+004a: invoke-static Landroid/os/Process;->myUid()I
+0050: move-result v1
+0052: invoke-virtual v3, v4, v0, v1, Landroid/content/Context;->checkPermission(Ljava/lang/String; I I)I
+0058: move-result v3
+005a: return v3
+005c: const-string v3, "permission must be non-null"
+0060: invoke-static v3, Ldk9;->n(Ljava/lang/String;)V
+0066: return v0
+
+METHOD b (Landroid/content/Context; I)Landroid/content/res/ColorStateList;
+0000: invoke-virtual v8, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+0006: move-result-object v0
+0008: invoke-virtual v8, Landroid/content/Context;->getTheme()Landroid/content/res/Resources$Theme;
+000e: move-result-object v8
+0010: new-instance v1, Lbc7;
+0014: invoke-direct v1, v0, v8, Lbc7;-><init>(Landroid/content/res/Resources; Landroid/content/res/Resources$Theme;)V
+001a: sget-object v2, Ldc7;->c Ljava/lang/Object;
+001e: monitor-enter v2
+0020: sget-object v3, Ldc7;->b Ljava/util/WeakHashMap;
+0024: invoke-virtual v3, v1, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+002a: move-result-object v3
+002c: check-cast v3, Landroid/util/SparseArray;
+0030: const/4 v4, 0
+0032: if-eqz v3, +037h
+0036: invoke-virtual v3, Landroid/util/SparseArray;->size()I
+003c: move-result v5
+003e: if-lez v5, +031h
+0042: invoke-virtual v3, v9, Landroid/util/SparseArray;->get(I)Ljava/lang/Object;
+0048: move-result-object v5
+004a: check-cast v5, Lac7;
+004e: if-eqz v5, +029h
+0052: iget-object v6, v5, Lac7;->b Landroid/content/res/Configuration;
+0056: invoke-virtual v0, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+005c: move-result-object v7
+005e: invoke-virtual v6, v7, Landroid/content/res/Configuration;->equals(Landroid/content/res/Configuration;)Z
+0064: move-result v6
+0066: if-eqz v6, +01ah
+006a: if-nez v8, +00ah
+006e: iget v6, v5, Lac7;->c I
+0072: if-eqz v6, +010h
+0076: goto +4h
+0078: move-exception v8
+007a: goto/16 +07bh
+007e: if-eqz v8, +00eh
+0082: iget v6, v5, Lac7;->c I
+0086: invoke-virtual v8, Landroid/content/res/Resources$Theme;->hashCode()I
+008c: move-result v7
+008e: if-ne v6, v7, +006h
+0092: iget-object v3, v5, Lac7;->a Landroid/content/res/ColorStateList;
+0096: monitor-exit v2
+0098: goto +6h
+009a: invoke-virtual v3, v9, Landroid/util/SparseArray;->remove(I)V
+00a0: monitor-exit v2
+00a2: move-object v3, v4
+00a4: if-eqz v3, +003h
+00a8: return-object v3
+00aa: sget-object v2, Ldc7;->a Ljava/lang/ThreadLocal;
+00ae: invoke-virtual v2, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+00b4: move-result-object v3
+00b6: check-cast v3, Landroid/util/TypedValue;
+00ba: if-nez v3, +00ah
+00be: new-instance v3, Landroid/util/TypedValue;
+00c2: invoke-direct v3, Landroid/util/TypedValue;-><init>()V
+00c8: invoke-virtual v2, v3, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
+00ce: const/4 v2, 1
+00d0: invoke-virtual v0, v9, v3, v2, Landroid/content/res/Resources;->getValue(I Landroid/util/TypedValue; Z)V
+00d6: iget v2, v3, Landroid/util/TypedValue;->type I
+00da: const/16 v3, 28
+00de: if-lt v2, v3, +007h
+00e2: const/16 v3, 31
+00e6: if-gt v2, v3, +003h
+00ea: goto +12h
+00ec: invoke-virtual v0, v9, Landroid/content/res/Resources;->getXml(I)Landroid/content/res/XmlResourceParser;
+00f2: move-result-object v2
+00f4: invoke-static v0, v2, v8, Ljy0;->a(Landroid/content/res/Resources; Landroid/content/res/XmlResourceParser; Landroid/content/res/Resources$Theme;)Landroid/content/res/ColorStateList;
+00fa: move-result-object v4
+00fc: goto +9h
+00fe: move-exception v2
+0100: const-string v3, "ResourcesCompat"
+0104: const-string v5, "Failed to inflate ColorStateList, leaving it to the framework"
+0108: invoke-static v3, v5, v2, Landroid/util/Log;->w(Ljava/lang/String; Ljava/lang/String; Ljava/lang/Throwable;)I
+010e: if-eqz v4, +02ch
+0112: sget-object v2, Ldc7;->c Ljava/lang/Object;
+0116: monitor-enter v2
+0118: sget-object v0, Ldc7;->b Ljava/util/WeakHashMap;
+011c: invoke-virtual v0, v1, Ljava/util/WeakHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+0122: move-result-object v3
+0124: check-cast v3, Landroid/util/SparseArray;
+0128: if-nez v3, +00dh
+012c: new-instance v3, Landroid/util/SparseArray;
+0130: invoke-direct v3, Landroid/util/SparseArray;-><init>()V
+0136: invoke-virtual v0, v1, v3, Ljava/util/WeakHashMap;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+013c: goto +3h
+013e: move-exception v8
+0140: goto +11h
+0142: new-instance v0, Lac7;
+0146: iget-object v1, v1, Lbc7;->a Landroid/content/res/Resources;
+014a: invoke-virtual v1, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
+0150: move-result-object v1
+0152: invoke-direct v0, v4, v1, v8, Lac7;-><init>(Landroid/content/res/ColorStateList; Landroid/content/res/Configuration; Landroid/content/res/Resources$Theme;)V
+0158: invoke-virtual v3, v9, v0, Landroid/util/SparseArray;->append(I Ljava/lang/Object;)V
+015e: monitor-exit v2
+0160: goto +7h
+0162: monitor-exit v2
+0164: throw v8
+0166: invoke-virtual v0, v9, v8, Landroid/content/res/Resources;->getColorStateList(I Landroid/content/res/Resources$Theme;)Landroid/content/res/ColorStateList;
+016c: move-result-object v4
+016e: return-object v4
+0170: monitor-exit v2
+0172: throw v8
+
+METHOD c (Landroid/view/View;)Landroid/view/contentcapture/ContentCaptureSession;
+0000: invoke-virtual v0, Landroid/view/View;->getContentCaptureSession()Landroid/view/contentcapture/ContentCaptureSession;
+0006: move-result-object v0
+0008: return-object v0
+
+METHOD d (Ljava/util/List; Z)Lvu5;
+0000: move-object v0, v14
+0002: check-cast v0, Ljava/util/Collection;
+0006: if-eqz v0, +0d8h
+000a: invoke-interface v0, Ljava/util/Collection;->isEmpty()Z
+0010: move-result v0
+0012: if-eqz v0, +004h
+0016: goto/16 +0d0h
+001a: new-instance v3, Ljava/util/ArrayList;
+001e: invoke-direct v3, Ljava/util/ArrayList;-><init>()V
+0024: new-instance v4, Ljava/util/LinkedHashMap;
+0028: invoke-direct v4, Ljava/util/LinkedHashMap;-><init>()V
+002e: new-instance v5, Ljava/util/LinkedHashMap;
+0032: invoke-direct v5, Ljava/util/LinkedHashMap;-><init>()V
+0038: new-instance v6, Ljava/util/LinkedHashMap;
+003c: invoke-direct v6, Ljava/util/LinkedHashMap;-><init>()V
+0042: check-cast v14, Ljava/lang/Iterable;
+0046: new-instance v2, Ljava/util/ArrayList;
+004a: const/16 v0, 10
+004e: invoke-static v14, v0, Lvx0;->f0(Ljava/lang/Iterable; I)I
+0054: move-result v0
+0056: invoke-direct v2, v0, Ljava/util/ArrayList;-><init>(I)V
+005c: invoke-interface v14, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+0062: move-result-object v14
+0064: const/4 v0, 0
+0066: invoke-interface v14, Ljava/util/Iterator;->hasNext()Z
+006c: move-result v1
+006e: if-eqz v1, +09eh
+0072: invoke-interface v14, Ljava/util/Iterator;->next()Ljava/lang/Object;
+0078: move-result-object v1
+007a: add-int/lit8 v7, v0, 1
+007e: if-ltz v0, +091h
+0082: check-cast v1, Landroid/telephony/CellInfo;
+0086: invoke-static v1, v15, Lce;->f(Landroid/telephony/CellInfo; Z)Lsu5;
+008c: move-result-object v8
+008e: iget-object v9, v8, Lsu5;->f Lpo0;
+0092: iget-wide v10, v8, Lsu5;->c J
+0096: iget-boolean v12, v8, Lsu5;->a Z
+009a: if-eqz v12, +009h
+009e: invoke-static v0, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00a4: move-result-object v12
+00a6: invoke-virtual v3, v12, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+00ac: invoke-static v10, v11, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+00b2: move-result-object v12
+00b4: invoke-virtual v4, v12, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+00ba: move-result-object v12
+00bc: if-nez v12, +00eh
+00c0: invoke-static v10, v11, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+00c6: move-result-object v12
+00c8: new-instance v13, Ljava/util/ArrayList;
+00cc: invoke-direct v13, Ljava/util/ArrayList;-><init>()V
+00d2: invoke-interface v4, v12, v13, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+00d8: invoke-static v10, v11, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+00de: move-result-object v10
+00e0: invoke-virtual v4, v10, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+00e6: move-result-object v10
+00e8: check-cast v10, Ljava/util/List;
+00ec: if-eqz v10, +009h
+00f0: invoke-static v0, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00f6: move-result-object v11
+00f8: invoke-interface v10, v11, Ljava/util/List;->add(Ljava/lang/Object;)Z
+00fe: invoke-virtual v8, Lsu5;->a()Ljava/lang/String;
+0104: move-result-object v10
+0106: invoke-virtual v5, v10, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+010c: move-result-object v10
+010e: if-nez v10, +00eh
+0112: invoke-virtual v8, Lsu5;->a()Ljava/lang/String;
+0118: move-result-object v10
+011a: new-instance v11, Ljava/util/ArrayList;
+011e: invoke-direct v11, Ljava/util/ArrayList;-><init>()V
+0124: invoke-interface v5, v10, v11, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+012a: invoke-virtual v8, Lsu5;->a()Ljava/lang/String;
+0130: move-result-object v10
+0132: invoke-virtual v5, v10, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+0138: move-result-object v10
+013a: check-cast v10, Ljava/util/List;
+013e: if-eqz v10, +009h
+0142: invoke-static v0, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0148: move-result-object v11
+014a: invoke-interface v10, v11, Ljava/util/List;->add(Ljava/lang/Object;)Z
+0150: invoke-virtual v6, v9, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+0156: move-result-object v10
+0158: if-nez v10, +00ah
+015c: new-instance v10, Ljava/util/ArrayList;
+0160: invoke-direct v10, Ljava/util/ArrayList;-><init>()V
+0166: invoke-interface v6, v9, v10, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+016c: invoke-virtual v6, v9, Ljava/util/LinkedHashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+0172: move-result-object v9
+0174: check-cast v9, Ljava/util/List;
+0178: if-eqz v9, +009h
+017c: invoke-static v0, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0182: move-result-object v0
+0184: invoke-interface v9, v0, Ljava/util/List;->add(Ljava/lang/Object;)Z
+018a: new-instance v0, Lqo0;
+018e: invoke-direct v0, v1, v8, Lqo0;-><init>(Landroid/telephony/CellInfo; Lsu5;)V
+0194: invoke-virtual v2, v0, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+019a: move v0, v7
+019c: goto/16 -09bh
+01a0: invoke-static Lm57;->c0()V
+01a6: const/4 v14, 0
+01a8: throw v14
+01aa: new-instance v1, Lvu5;
+01ae: invoke-direct/range v1 ... v6, Lvu5;-><init>(Ljava/util/List; Ljava/util/List; Ljava/util/Map; Ljava/util/Map; Ljava/util/Map;)V
+01b4: return-object v1
+01b6: new-instance v2, Lvu5;
+01ba: sget-object v3, Ljf3;->b Ljf3;
+01be: sget-object v5, Lkf3;->b Lkf3;
+01c2: move-object v4, v3
+01c4: move-object v6, v5
+01c6: move-object v7, v5
+01c8: invoke-direct/range v2 ... v7, Lvu5;-><init>(Ljava/util/List; Ljava/util/List; Ljava/util/Map; Ljava/util/Map; Ljava/util/Map;)V
+01ce: return-object v2
+
+METHOD e (Lcf;)J
+0000: invoke-virtual v2, Landroid/view/View;->getUniqueDrawingId()J
+0006: move-result-wide v0
+0008: return-wide v0
+
+METHOD f (Landroid/telephony/CellInfo; Z)Lsu5;
+0000: move-object/from16 v0, v19
+0004: invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+000a: instance-of v1, v0, Landroid/telephony/CellInfoCdma;
+000e: const v2, 2147483647
+0014: const/4 v3, 0
+0016: if-eqz v1, +010h
+001a: sget-object v1, Lpo0;->b Lpo0;
+001e: if-eqz v20, +004h
+0022: const-string v3, ""
+0026: move-object/from16 v17, v1
+002a: move v6, v2
+002c: move v7, v6
+002e: move-object/from16 v18, v3
+0032: goto/16 +17ah
+0036: instance-of v1, v0, Landroid/telephony/CellInfoGsm;
+003a: const-string v4, ", cid="
+003e: const-string v5, "lac="
+0042: if-eqz v1, +037h
+0046: move-object v1, v0
+0048: check-cast v1, Landroid/telephony/CellInfoGsm;
+004c: invoke-virtual v1, Landroid/telephony/CellInfoGsm;->getCellIdentity()Landroid/telephony/CellIdentityGsm;
+0052: move-result-object v1
+0054: invoke-virtual v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+005a: invoke-virtual v1, Landroid/telephony/CellIdentityGsm;->getMcc()I
+0060: move-result v6
+0062: invoke-virtual v1, Landroid/telephony/CellIdentityGsm;->getMnc()I
+0068: move-result v7
+006a: sget-object v8, Lpo0;->c Lpo0;
+006e: if-eqz v20, +01bh
+0072: invoke-virtual v1, Landroid/telephony/CellIdentityGsm;->getLac()I
+0078: move-result v3
+007a: invoke-virtual v1, Landroid/telephony/CellIdentityGsm;->getCid()I
+0080: move-result v9
+0082: invoke-static v1, Lv3;->b(Landroid/telephony/CellIdentityGsm;)I
+0088: move-result v1
+008a: const-string v10, ", arfcn="
+008e: invoke-static v5, v3, v4, v9, v10, Llr3;->x(Ljava/lang/String; I Ljava/lang/String; I Ljava/lang/String;)Ljava/lang/StringBuilder;
+0094: move-result-object v3
+0096: invoke-virtual v3, v1, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+009c: invoke-virtual v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+00a2: move-result-object v3
+00a4: move-object/from16 v18, v3
+00a8: move-object/from16 v17, v8
+00ac: goto/16 +13dh
+00b0: instance-of v1, v0, Landroid/telephony/CellInfoLte;
+00b4: const-string v6, ", pci="
+00b8: if-eqz v1, +043h
+00bc: move-object v1, v0
+00be: check-cast v1, Landroid/telephony/CellInfoLte;
+00c2: invoke-virtual v1, Landroid/telephony/CellInfoLte;->getCellIdentity()Landroid/telephony/CellIdentityLte;
+00c8: move-result-object v1
+00ca: invoke-virtual v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+00d0: invoke-virtual v1, Landroid/telephony/CellIdentityLte;->getMcc()I
+00d6: move-result v7
+00d8: invoke-virtual v1, Landroid/telephony/CellIdentityLte;->getMnc()I
+00de: move-result v8
+00e0: sget-object v9, Lpo0;->e Lpo0;
+00e4: if-eqz v20, +025h
+00e8: invoke-virtual v1, Landroid/telephony/CellIdentityLte;->getTac()I
+00ee: move-result v3
+00f0: invoke-virtual v1, Landroid/telephony/CellIdentityLte;->getCi()I
+00f6: move-result v10
+00f8: invoke-virtual v1, Landroid/telephony/CellIdentityLte;->getPci()I
+00fe: move-result v11
+0100: invoke-virtual v1, Landroid/telephony/CellIdentityLte;->getEarfcn()I
+0106: move-result v1
+0108: invoke-static v5, v3, v4, v10, v6, Llr3;->x(Ljava/lang/String; I Ljava/lang/String; I Ljava/lang/String;)Ljava/lang/StringBuilder;
+010e: move-result-object v3
+0110: invoke-virtual v3, v11, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0116: const-string v4, ", earfcn="
+011a: invoke-virtual v3, v4, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0120: invoke-virtual v3, v1, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0126: invoke-virtual v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+012c: move-result-object v3
+012e: move-object/from16 v18, v3
+0132: move v6, v7
+0134: move v7, v8
+0136: move-object/from16 v17, v9
+013a: goto/16 +0f6h
+013e: sget v1, Landroid/os/Build$VERSION;->SDK_INT I
+0142: const/16 v7, 29
+0146: if-lt v1, v7, +05eh
+014a: instance-of v8, v0, Landroid/telephony/CellInfoNr;
+014e: if-eqz v8, +05ah
+0152: move-object v1, v0
+0154: check-cast v1, Landroid/telephony/CellInfoNr;
+0158: invoke-virtual v1, Landroid/telephony/CellInfoNr;->getCellIdentity()Landroid/telephony/CellIdentity;
+015e: move-result-object v1
+0160: invoke-virtual v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0166: check-cast v1, Landroid/telephony/CellIdentityNr;
+016a: invoke-virtual v1, Landroid/telephony/CellIdentityNr;->getMccString()Ljava/lang/String;
+0170: move-result-object v4
+0172: if-eqz v4, +007h
+0176: invoke-static v4, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+017c: move-result v4
+017e: goto +2h
+0180: move v4, v2
+0182: invoke-virtual v1, Landroid/telephony/CellIdentityNr;->getMncString()Ljava/lang/String;
+0188: move-result-object v5
+018a: if-eqz v5, +008h
+018e: invoke-static v5, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+0194: move-result v5
+0196: move v7, v5
+0198: goto +2h
+019a: move v7, v2
+019c: sget-object v5, Lpo0;->g Lpo0;
+01a0: if-eqz v20, +02ah
+01a4: invoke-virtual v1, Landroid/telephony/CellIdentityNr;->getTac()I
+01aa: move-result v3
+01ac: invoke-virtual v1, Landroid/telephony/CellIdentityNr;->getNci()J
+01b2: move-result-wide v8
+01b4: invoke-virtual v1, Landroid/telephony/CellIdentityNr;->getPci()I
+01ba: move-result v10
+01bc: invoke-virtual v1, Landroid/telephony/CellIdentityNr;->getNrarfcn()I
+01c2: move-result v1
+01c4: new-instance v11, Ljava/lang/StringBuilder;
+01c8: const-string v12, "tac="
+01cc: invoke-direct v11, v12, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+01d2: invoke-virtual v11, v3, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+01d8: const-string v3, ", nci="
+01dc: invoke-virtual v11, v3, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+01e2: invoke-virtual v11, v8, v9, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+01e8: const-string v3, ", nrarfcn="
+01ec: invoke-static v10, v1, v6, v3, v11, Llr3;->h(I I Ljava/lang/String; Ljava/lang/String; Ljava/lang/StringBuilder;)Ljava/lang/String;
+01f2: move-result-object v3
+01f4: move-object/from16 v18, v3
+01f8: move v6, v4
+01fa: move-object/from16 v17, v5
+01fe: goto/16 +094h
+0202: const-string v6, ", uarfcn="
+0206: if-lt v1, v7, +051h
+020a: instance-of v1, v0, Landroid/telephony/CellInfoTdscdma;
+020e: if-eqz v1, +04dh
+0212: move-object v1, v0
+0214: check-cast v1, Landroid/telephony/CellInfoTdscdma;
+0218: invoke-virtual v1, Landroid/telephony/CellInfoTdscdma;->getCellIdentity()Landroid/telephony/CellIdentityTdscdma;
+021e: move-result-object v1
+0220: invoke-virtual v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0226: invoke-virtual v1, Landroid/telephony/CellIdentityTdscdma;->getMccString()Ljava/lang/String;
+022c: move-result-object v7
+022e: if-eqz v7, +007h
+0232: invoke-static v7, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+0238: move-result v7
+023a: goto +2h
+023c: move v7, v2
+023e: invoke-virtual v1, Landroid/telephony/CellIdentityTdscdma;->getMncString()Ljava/lang/String;
+0244: move-result-object v8
+0246: if-eqz v8, +007h
+024a: invoke-static v8, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+0250: move-result v8
+0252: goto +2h
+0254: move v8, v2
+0256: sget-object v9, Lpo0;->f Lpo0;
+025a: if-eqz v20, -096h
+025e: invoke-virtual v1, Landroid/telephony/CellIdentityTdscdma;->getLac()I
+0264: move-result v3
+0266: invoke-virtual v1, Landroid/telephony/CellIdentityTdscdma;->getCid()I
+026c: move-result v10
+026e: invoke-virtual v1, Landroid/telephony/CellIdentityTdscdma;->getCpid()I
+0274: move-result v11
+0276: invoke-virtual v1, Landroid/telephony/CellIdentityTdscdma;->getUarfcn()I
+027c: move-result v1
+027e: const-string v12, ", cpid="
+0282: invoke-static v5, v3, v4, v10, v12, Llr3;->x(Ljava/lang/String; I Ljava/lang/String; I Ljava/lang/String;)Ljava/lang/StringBuilder;
+0288: move-result-object v3
+028a: invoke-virtual v3, v11, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+0290: invoke-virtual v3, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0296: invoke-virtual v3, v1, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+029c: invoke-virtual v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+02a2: move-result-object v3
+02a4: goto/16 -0bbh
+02a8: instance-of v1, v0, Landroid/telephony/CellInfoWcdma;
+02ac: if-eqz v1, +065h
+02b0: move-object v1, v0
+02b2: check-cast v1, Landroid/telephony/CellInfoWcdma;
+02b6: invoke-virtual v1, Landroid/telephony/CellInfoWcdma;->getCellIdentity()Landroid/telephony/CellIdentityWcdma;
+02bc: move-result-object v1
+02be: invoke-virtual v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+02c4: invoke-virtual v1, Landroid/telephony/CellIdentityWcdma;->getMcc()I
+02ca: move-result v7
+02cc: invoke-virtual v1, Landroid/telephony/CellIdentityWcdma;->getMnc()I
+02d2: move-result v8
+02d4: sget-object v9, Lpo0;->d Lpo0;
+02d8: if-eqz v20, -0d5h
+02dc: invoke-virtual v1, Landroid/telephony/CellIdentityWcdma;->getLac()I
+02e2: move-result v3
+02e4: invoke-virtual v1, Landroid/telephony/CellIdentityWcdma;->getCid()I
+02ea: move-result v10
+02ec: invoke-virtual v1, Landroid/telephony/CellIdentityWcdma;->getPsc()I
+02f2: move-result v11
+02f4: invoke-static v1, Lv3;->n(Landroid/telephony/CellIdentityWcdma;)I
+02fa: move-result v1
+02fc: const-string v12, ", psc="
+0300: invoke-static v5, v3, v4, v10, v12, Llr3;->x(Ljava/lang/String; I Ljava/lang/String; I Ljava/lang/String;)Ljava/lang/StringBuilder;
+0306: move-result-object v3
+0308: invoke-virtual v3, v11, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+030e: invoke-virtual v3, v6, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0314: invoke-virtual v3, v1, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+031a: invoke-virtual v3, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0320: move-result-object v3
+0322: goto/16 -0fah
+0326: invoke-static v0, Lho0;->i(Landroid/telephony/CellInfo;)J
+032c: move-result-wide v3
+032e: const-wide/16 v8, 0
+0332: cmp-long v1, v3, v8
+0336: if-nez v1, +005h
+033a: const-wide/32 v3, 2147483647
+0340: move-wide v13, v3
+0342: if-nez v6, +004h
+0346: move v15, v2
+0348: goto +2h
+034a: move v15, v6
+034c: if-nez v7, +005h
+0350: move/from16 v16, v2
+0354: goto +3h
+0356: move/from16 v16, v7
+035a: new-instance v10, Lsu5;
+035e: invoke-virtual v0, Landroid/telephony/CellInfo;->isRegistered()Z
+0364: move-result v11
+0366: invoke-static v0, Lho0;->d(Landroid/telephony/CellInfo;)I
+036c: move-result v12
+036e: invoke-direct/range v10 ... v18, Lsu5;-><init>(Z I J I I Lpo0; Ljava/lang/String;)V
+0374: return-object v10
+0376: const-string v1, "cellInfo: "
+037a: invoke-static v0, v1, Ljo3;->e(Ljava/lang/Object; Ljava/lang/String;)V
+0380: return-object v3
+
+METHOD g (Landroid/content/Context;)Ljava/lang/String;
+0000: new-instance v0, Ljava/lang/StringBuilder;
+0004: invoke-direct v0, Ljava/lang/StringBuilder;-><init>()V
+000a: invoke-virtual v4, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+0010: move-result-object v1
+0012: invoke-virtual v1, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+0018: move-result-object v1
+001a: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0020: const-string v1, ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+0024: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+002a: invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0030: move-result-object v0
+0032: invoke-static v4, v0, Lsz6;->g(Landroid/content/Context; Ljava/lang/String;)I
+0038: move-result v2
+003a: if-eqz v2, +02fh
+003e: sget v2, Landroid/os/Build$VERSION;->SDK_INT I
+0042: const/16 v3, 29
+0046: if-lt v2, v3, +01ch
+004a: new-instance v0, Ljava/lang/StringBuilder;
+004e: invoke-direct v0, Ljava/lang/StringBuilder;-><init>()V
+0054: invoke-virtual v4, Landroid/content/Context;->getOpPackageName()Ljava/lang/String;
+005a: move-result-object v2
+005c: invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0062: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0068: invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+006e: move-result-object v0
+0070: invoke-static v4, v0, Lsz6;->g(Landroid/content/Context; Ljava/lang/String;)I
+0076: move-result v4
+0078: if-nez v4, +003h
+007c: return-object v0
+007e: const-string v4, "Permission "
+0082: const-string v1, " is required by your application to receive broadcasts, please add it to your manifest"
+0086: invoke-static v4, v0, v1, Lr78;->m(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)Ljava/lang/String;
+008c: move-result-object v4
+008e: invoke-static v4, Ldk9;->w(Ljava/lang/String;)V
+0094: const/4 v4, 0
+0096: return-object v4
+0098: return-object v0
+
+METHOD h (Landroid/app/Activity; Llz6$a;)V
+0000: invoke-virtual v0, v1, Landroid/app/Activity;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
+0006: return-void 
+
+METHOD i (Landroid/content/Context; Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter; I)Landroid/content/Intent;
+0000: and-int/lit8 v0, v6, 2
+0004: const/4 v1, 0
+0006: if-nez v0, +00dh
+000a: and-int/lit8 v2, v6, 4
+000e: if-eqz v2, +003h
+0012: goto +7h
+0014: const-string v3, "One of either RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED is required"
+0018: invoke-static v3, Ldk9;->q(Ljava/lang/String;)V
+001e: return-object v1
+0020: if-eqz v0, +00dh
+0024: and-int/lit8 v0, v6, 4
+0028: if-nez v0, +003h
+002c: goto +7h
+002e: const-string v3, "Cannot specify both RECEIVER_EXPORTED and RECEIVER_NOT_EXPORTED"
+0032: invoke-static v3, Ldk9;->q(Ljava/lang/String;)V
+0038: return-object v1
+003a: sget v0, Landroid/os/Build$VERSION;->SDK_INT I
+003e: const/16 v2, 33
+0042: if-lt v0, v2, +007h
+0046: invoke-static v3, v4, v5, v6, Lph;->i(Landroid/content/Context; Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter; I)Landroid/content/Intent;
+004c: move-result-object v3
+004e: return-object v3
+0050: const/16 v2, 26
+0054: if-lt v0, v2, +007h
+0058: invoke-static v3, v4, v5, v6, Lph;->h(Landroid/content/Context; Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter; I)Landroid/content/Intent;
+005e: move-result-object v3
+0060: return-object v3
+0062: and-int/lit8 v6, v6, 4
+0066: if-eqz v6, +00bh
+006a: invoke-static v3, Lce;->g(Landroid/content/Context;)Ljava/lang/String;
+0070: move-result-object v6
+0072: invoke-virtual v3, v4, v5, v6, v1, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter; Ljava/lang/String; Landroid/os/Handler;)Landroid/content/Intent;
+0078: move-result-object v3
+007a: return-object v3
+007c: invoke-virtual v3, v4, v5, v1, v1, Landroid/content/Context;->registerReceiver(Landroid/content/BroadcastReceiver; Landroid/content/IntentFilter; Ljava/lang/String; Landroid/os/Handler;)Landroid/content/Intent;
+0082: move-result-object v3
+0084: return-object v3
+
+METHOD j (Landroid/app/Notification$Builder; Z)V
+0000: invoke-virtual v0, v1, Landroid/app/Notification$Builder;->setAllowSystemGeneratedContextualActions(Z)Landroid/app/Notification$Builder;
+0006: return-void 
+
+METHOD k (Landroid/graphics/Paint; I)V
+0000: invoke-static v1, Lce;->n(I)Landroid/graphics/BlendMode;
+0006: move-result-object v1
+0008: invoke-virtual v0, v1, Landroid/graphics/Paint;->setBlendMode(Landroid/graphics/BlendMode;)V
+000e: return-void 
+
+METHOD l (Landroid/app/Notification$Builder;)V
+0000: const/4 v0, 0
+0002: invoke-virtual v1, v0, Landroid/app/Notification$Builder;->setBubbleMetadata(Landroid/app/Notification$BubbleMetadata;)Landroid/app/Notification$Builder;
+0008: return-void 
+
+METHOD m (Landroid/app/Notification$Action$Builder; Z)V
+0000: invoke-virtual v0, v1, Landroid/app/Notification$Action$Builder;->setContextual(Z)Landroid/app/Notification$Action$Builder;
+0006: return-void 
+
+METHOD n (I)Landroid/graphics/BlendMode;
+0000: if-nez v1, +005h
+0004: sget-object v1, Landroid/graphics/BlendMode;->CLEAR Landroid/graphics/BlendMode;
+0008: return-object v1
+000a: const/4 v0, 1
+000c: if-ne v1, v0, +005h
+0010: sget-object v1, Landroid/graphics/BlendMode;->SRC Landroid/graphics/BlendMode;
+0014: return-object v1
+0016: const/4 v0, 2
+0018: if-ne v1, v0, +005h
+001c: sget-object v1, Landroid/graphics/BlendMode;->DST Landroid/graphics/BlendMode;
+0020: return-object v1
+0022: const/4 v0, 3
+0024: if-ne v1, v0, +007h
+0028: invoke-static Li3;->a()Landroid/graphics/BlendMode;
+002e: move-result-object v1
+0030: return-object v1
+0032: const/4 v0, 4
+0034: if-ne v1, v0, +005h
+0038: sget-object v1, Landroid/graphics/BlendMode;->DST_OVER Landroid/graphics/BlendMode;
+003c: return-object v1
+003e: const/4 v0, 5
+0040: if-ne v1, v0, +005h
+0044: sget-object v1, Landroid/graphics/BlendMode;->SRC_IN Landroid/graphics/BlendMode;
+0048: return-object v1
+004a: const/4 v0, 6
+004c: if-ne v1, v0, +005h
+0050: sget-object v1, Landroid/graphics/BlendMode;->DST_IN Landroid/graphics/BlendMode;
+0054: return-object v1
+0056: const/4 v0, 7
+0058: if-ne v1, v0, +005h
+005c: sget-object v1, Landroid/graphics/BlendMode;->SRC_OUT Landroid/graphics/BlendMode;
+0060: return-object v1
+0062: const/16 v0, 8
+0066: if-ne v1, v0, +005h
+006a: sget-object v1, Landroid/graphics/BlendMode;->DST_OUT Landroid/graphics/BlendMode;
+006e: return-object v1
+0070: const/16 v0, 9
+0074: if-ne v1, v0, +007h
+0078: invoke-static Li3;->b()Landroid/graphics/BlendMode;
+007e: move-result-object v1
+0080: return-object v1
+0082: const/16 v0, 10
+0086: if-ne v1, v0, +005h
+008a: sget-object v1, Landroid/graphics/BlendMode;->DST_ATOP Landroid/graphics/BlendMode;
+008e: return-object v1
+0090: const/16 v0, 11
+0094: if-ne v1, v0, +005h
+0098: sget-object v1, Landroid/graphics/BlendMode;->XOR Landroid/graphics/BlendMode;
+009c: return-object v1
+009e: const/16 v0, 12
+00a2: if-ne v1, v0, +005h
+00a6: sget-object v1, Landroid/graphics/BlendMode;->PLUS Landroid/graphics/BlendMode;
+00aa: return-object v1
+00ac: const/16 v0, 13
+00b0: if-ne v1, v0, +005h
+00b4: sget-object v1, Landroid/graphics/BlendMode;->MODULATE Landroid/graphics/BlendMode;
+00b8: return-object v1
+00ba: const/16 v0, 14
+00be: if-ne v1, v0, +005h
+00c2: sget-object v1, Landroid/graphics/BlendMode;->SCREEN Landroid/graphics/BlendMode;
+00c6: return-object v1
+00c8: const/16 v0, 15
+00cc: if-ne v1, v0, +005h
+00d0: sget-object v1, Landroid/graphics/BlendMode;->OVERLAY Landroid/graphics/BlendMode;
+00d4: return-object v1
+00d6: const/16 v0, 16
+00da: if-ne v1, v0, +005h
+00de: sget-object v1, Landroid/graphics/BlendMode;->DARKEN Landroid/graphics/BlendMode;
+00e2: return-object v1
+00e4: const/16 v0, 17
+00e8: if-ne v1, v0, +005h
+00ec: sget-object v1, Landroid/graphics/BlendMode;->LIGHTEN Landroid/graphics/BlendMode;
+00f0: return-object v1
+00f2: const/16 v0, 18
+00f6: if-ne v1, v0, +005h
+00fa: sget-object v1, Landroid/graphics/BlendMode;->COLOR_DODGE Landroid/graphics/BlendMode;
+00fe: return-object v1
+0100: const/16 v0, 19
+0104: if-ne v1, v0, +005h
+0108: sget-object v1, Landroid/graphics/BlendMode;->COLOR_BURN Landroid/graphics/BlendMode;
+010c: return-object v1
+010e: const/16 v0, 20
+0112: if-ne v1, v0, +005h
+0116: sget-object v1, Landroid/graphics/BlendMode;->HARD_LIGHT Landroid/graphics/BlendMode;
+011a: return-object v1
+011c: const/16 v0, 21
+0120: if-ne v1, v0, +005h
+0124: sget-object v1, Landroid/graphics/BlendMode;->SOFT_LIGHT Landroid/graphics/BlendMode;
+0128: return-object v1
+012a: const/16 v0, 22
+012e: if-ne v1, v0, +005h
+0132: sget-object v1, Landroid/graphics/BlendMode;->DIFFERENCE Landroid/graphics/BlendMode;
+0136: return-object v1
+0138: const/16 v0, 23
+013c: if-ne v1, v0, +005h
+0140: sget-object v1, Landroid/graphics/BlendMode;->EXCLUSION Landroid/graphics/BlendMode;
+0144: return-object v1
+0146: const/16 v0, 24
+014a: if-ne v1, v0, +005h
+014e: sget-object v1, Landroid/graphics/BlendMode;->MULTIPLY Landroid/graphics/BlendMode;
+0152: return-object v1
+0154: const/16 v0, 25
+0158: if-ne v1, v0, +005h
+015c: sget-object v1, Landroid/graphics/BlendMode;->HUE Landroid/graphics/BlendMode;
+0160: return-object v1
+0162: const/16 v0, 26
+0166: if-ne v1, v0, +005h
+016a: sget-object v1, Landroid/graphics/BlendMode;->SATURATION Landroid/graphics/BlendMode;
+016e: return-object v1
+0170: const/16 v0, 27
+0174: if-ne v1, v0, +005h
+0178: sget-object v1, Landroid/graphics/BlendMode;->COLOR Landroid/graphics/BlendMode;
+017c: return-object v1
+017e: const/16 v0, 28
+0182: if-ne v1, v0, +005h
+0186: sget-object v1, Landroid/graphics/BlendMode;->LUMINOSITY Landroid/graphics/BlendMode;
+018a: return-object v1
+018c: invoke-static Li3;->a()Landroid/graphics/BlendMode;
+0192: move-result-object v1
+0194: return-object v1
+
+METHOD o (I)Landroid/graphics/PorterDuff$Mode;
+0000: if-nez v1, +005h
+0004: sget-object v1, Landroid/graphics/PorterDuff$Mode;->CLEAR Landroid/graphics/PorterDuff$Mode;
+0008: return-object v1
+000a: const/4 v0, 1
+000c: if-ne v1, v0, +005h
+0010: sget-object v1, Landroid/graphics/PorterDuff$Mode;->SRC Landroid/graphics/PorterDuff$Mode;
+0014: return-object v1
+0016: const/4 v0, 2
+0018: if-ne v1, v0, +005h
+001c: sget-object v1, Landroid/graphics/PorterDuff$Mode;->DST Landroid/graphics/PorterDuff$Mode;
+0020: return-object v1
+0022: const/4 v0, 3
+0024: if-ne v1, v0, +005h
+0028: sget-object v1, Landroid/graphics/PorterDuff$Mode;->SRC_OVER Landroid/graphics/PorterDuff$Mode;
+002c: return-object v1
+002e: const/4 v0, 4
+0030: if-ne v1, v0, +005h
+0034: sget-object v1, Landroid/graphics/PorterDuff$Mode;->DST_OVER Landroid/graphics/PorterDuff$Mode;
+0038: return-object v1
+003a: const/4 v0, 5
+003c: if-ne v1, v0, +005h
+0040: sget-object v1, Landroid/graphics/PorterDuff$Mode;->SRC_IN Landroid/graphics/PorterDuff$Mode;
+0044: return-object v1
+0046: const/4 v0, 6
+0048: if-ne v1, v0, +005h
+004c: sget-object v1, Landroid/graphics/PorterDuff$Mode;->DST_IN Landroid/graphics/PorterDuff$Mode;
+0050: return-object v1
+0052: const/4 v0, 7
+0054: if-ne v1, v0, +005h
+0058: sget-object v1, Landroid/graphics/PorterDuff$Mode;->SRC_OUT Landroid/graphics/PorterDuff$Mode;
+005c: return-object v1
+005e: const/16 v0, 8
+0062: if-ne v1, v0, +005h
+0066: sget-object v1, Landroid/graphics/PorterDuff$Mode;->DST_OUT Landroid/graphics/PorterDuff$Mode;
+006a: return-object v1
+006c: const/16 v0, 9
+0070: if-ne v1, v0, +005h
+0074: sget-object v1, Landroid/graphics/PorterDuff$Mode;->SRC_ATOP Landroid/graphics/PorterDuff$Mode;
+0078: return-object v1
+007a: const/16 v0, 10
+007e: if-ne v1, v0, +005h
+0082: sget-object v1, Landroid/graphics/PorterDuff$Mode;->DST_ATOP Landroid/graphics/PorterDuff$Mode;
+0086: return-object v1
+0088: const/16 v0, 11
+008c: if-ne v1, v0, +005h
+0090: sget-object v1, Landroid/graphics/PorterDuff$Mode;->XOR Landroid/graphics/PorterDuff$Mode;
+0094: return-object v1
+0096: const/16 v0, 12
+009a: if-ne v1, v0, +005h
+009e: sget-object v1, Landroid/graphics/PorterDuff$Mode;->ADD Landroid/graphics/PorterDuff$Mode;
+00a2: return-object v1
+00a4: const/16 v0, 14
+00a8: if-ne v1, v0, +005h
+00ac: sget-object v1, Landroid/graphics/PorterDuff$Mode;->SCREEN Landroid/graphics/PorterDuff$Mode;
+00b0: return-object v1
+00b2: const/16 v0, 15
+00b6: if-ne v1, v0, +005h
+00ba: sget-object v1, Landroid/graphics/PorterDuff$Mode;->OVERLAY Landroid/graphics/PorterDuff$Mode;
+00be: return-object v1
+00c0: const/16 v0, 16
+00c4: if-ne v1, v0, +005h
+00c8: sget-object v1, Landroid/graphics/PorterDuff$Mode;->DARKEN Landroid/graphics/PorterDuff$Mode;
+00cc: return-object v1
+00ce: const/16 v0, 17
+00d2: if-ne v1, v0, +005h
+00d6: sget-object v1, Landroid/graphics/PorterDuff$Mode;->LIGHTEN Landroid/graphics/PorterDuff$Mode;
+00da: return-object v1
+00dc: const/16 v0, 13
+00e0: if-ne v1, v0, +005h
+00e4: sget-object v1, Landroid/graphics/PorterDuff$Mode;->MULTIPLY Landroid/graphics/PorterDuff$Mode;
+00e8: return-object v1
+00ea: sget-object v1, Landroid/graphics/PorterDuff$Mode;->SRC_OVER Landroid/graphics/PorterDuff$Mode;
+00ee: return-object v1
+
+METHOD p (J Ljava/lang/String;)V
+0000: sget v0, Landroid/os/Build$VERSION;->SDK_INT I
+0004: const/16 v1, 29
+0008: if-lt v0, v1, +005h
+000c: invoke-static v4, v2, v3, Landroid/os/Trace;->setCounter(Ljava/lang/String; J)V
+0012: return-void 

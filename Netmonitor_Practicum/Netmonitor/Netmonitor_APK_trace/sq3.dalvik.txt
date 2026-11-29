@@ -1,0 +1,125 @@
+classes.dex Lsq3;
+
+METHOD <init> (Ltq3; Lya1;)V
+0000: iput-object v1, v0, Lsq3;->r Ltq3;
+0004: const/4 v1, 2
+0006: invoke-direct v0, v1, v2, Lkf8;-><init>(I Lya1;)V
+000c: return-void 
+
+METHOD create (Ljava/lang/Object; Lya1;)Lya1;
+0000: new-instance v0, Lsq3;
+0004: iget-object v1, v1, Lsq3;->r Ltq3;
+0008: invoke-direct v0, v1, v3, Lsq3;-><init>(Ltq3; Lya1;)V
+000e: iput-object v2, v0, Lsq3;->q Ljava/lang/Object;
+0012: return-object v0
+
+METHOD invoke (Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+0000: check-cast v1, Lsc1;
+0004: check-cast v2, Lya1;
+0008: invoke-virtual v0, v1, v2, Lsq3;->create(Ljava/lang/Object; Lya1;)Lya1;
+000e: move-result-object v0
+0010: check-cast v0, Lsq3;
+0014: sget-object v1, Lz09;->a Lz09;
+0018: invoke-virtual v0, v1, Lsq3;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
+001e: move-result-object v0
+0020: return-object v0
+
+METHOD invokeSuspend (Ljava/lang/Object;)Ljava/lang/Object;
+0000: iget-object v0, v9, Lsq3;->q Ljava/lang/Object;
+0004: move-object v1, v0
+0006: check-cast v1, Lsc1;
+000a: iget-boolean v0, v9, Lsq3;->p Z
+000e: iget-object v5, v9, Lsq3;->r Ltq3;
+0012: const/4 v8, 0
+0014: const/4 v2, 1
+0016: if-eqz v0, +019h
+001a: if-ne v0, v2, +011h
+001e: iget-wide v2, v9, Lsq3;->o J
+0022: iget-object v0, v9, Lsq3;->n Lj87;
+0026: iget-object v4, v9, Lsq3;->m Lj87;
+002a: iget-object v9, v9, Lsq3;->l Lj87;
+002e: invoke-static v10, Lgqa;->A0(Ljava/lang/Object;)V
+0034: goto +38h
+0036: move-exception v0
+0038: move-object v10, v0
+003a: goto +3dh
+003c: const-string v9, "call to 'resume' before 'invoke' with coroutine"
+0040: invoke-static v9, Ldk9;->u(Ljava/lang/String;)V
+0046: return-object v8
+0048: invoke-static v10, Lgqa;->A0(Ljava/lang/Object;)V
+004e: new-instance v10, Lj87;
+0052: invoke-direct v10, Ljava/lang/Object;-><init>()V
+0058: invoke-static Ljava/lang/System;->currentTimeMillis()J
+005e: move-result-wide v3
+0060: iget-object v0, v5, Ltq3;->b Lnq3;
+0064: invoke-virtual v0, Lnq3;->a()Lcom/google/android/gms/tasks/Task;
+006a: move-result-object v0
+006c: invoke-virtual v0, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0072: iput-object v1, v9, Lsq3;->q Ljava/lang/Object;
+0076: iput-object v10, v9, Lsq3;->l Lj87;
+007a: iput-object v10, v9, Lsq3;->m Lj87;
+007e: iput-object v10, v9, Lsq3;->n Lj87;
+0082: iput-wide v3, v9, Lsq3;->o J
+0086: iput-boolean v2, v9, Lsq3;->p Z
+008a: invoke-static v0, v9, Lgl7;->a(Lcom/google/android/gms/tasks/Task; Lza1;)Ljava/lang/Object;
+0090: move-result-object v9
+0092: sget-object v0, Ltc1;->b Ltc1;
+0096: if-ne v9, v0, +003h
+009a: return-object v0
+009c: move-object v0, v10
+009e: move-wide v2, v3
+00a0: move-object v10, v9
+00a2: move-object v9, v0
+00a4: move-object v6, v9
+00a6: goto +fh
+00a8: move-exception v0
+00aa: move-object v9, v0
+00ac: move-wide v2, v3
+00ae: move-object v4, v10
+00b0: move-object v10, v9
+00b2: move-object v9, v4
+00b4: new-instance v0, Lkc7;
+00b8: invoke-direct v0, v10, Lkc7;-><init>(Ljava/lang/Throwable;)V
+00be: move-object v10, v0
+00c0: move-object v0, v4
+00c2: goto -fh
+00c4: iput-object v10, v0, Lj87;->b Ljava/lang/Object;
+00c8: invoke-static Ljava/lang/System;->currentTimeMillis()J
+00ce: move-result-wide v9
+00d0: sub-long v3, v9, v2
+00d4: sget-object v9, Lmr8;->a Lkr8;
+00d8: iget-object v10, v6, Lj87;->b Ljava/lang/Object;
+00dc: invoke-static v10, Llc7;->b(Ljava/lang/Object;)Ljava/lang/String;
+00e2: move-result-object v10
+00e4: new-instance v0, Ljava/lang/StringBuilder;
+00e8: const-string v2, "init: fetchAndActivate completed with: "
+00ec: invoke-direct v0, v2, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+00f2: invoke-virtual v0, v10, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+00f8: const-string v10, ", took "
+00fc: invoke-virtual v0, v10, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0102: invoke-virtual v0, v3, v4, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+0108: const-string v10, " ms"
+010c: invoke-virtual v0, v10, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0112: invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0118: move-result-object v10
+011a: const/4 v0, 0
+011c: new-array v0, v0, [Ljava/lang/Object;
+0120: invoke-virtual v9, v10, v0, Lkr8;->a(Ljava/lang/String; [Ljava/lang/Object;)V
+0126: iget-object v9, v6, Lj87;->b Ljava/lang/Object;
+012a: instance-of v10, v9, Lkc7;
+012e: if-nez v10, +00dh
+0132: if-eqz v10, +003h
+0136: move-object v9, v8
+0138: sget-object v10, Ljava/lang/Boolean;->TRUE Ljava/lang/Boolean;
+013c: invoke-static v9, v10, Loq4;->o(Ljava/lang/Object; Ljava/lang/Object;)Z
+0142: move-result v9
+0144: if-eqz v9, +00ch
+0148: new-instance v2, Lrq3;
+014c: const/4 v7, 0
+014e: invoke-direct/range v2 ... v7, Lrq3;-><init>(J Ltq3; Lj87; Lya1;)V
+0154: const/4 v9, 3
+0156: invoke-static v1, v8, v8, v2, v9, Loq4;->N(Lsc1; Lic1; Lvc1; Lb24; I)Lk98;
+015c: iget-object v9, v6, Lj87;->b Ljava/lang/Object;
+0160: new-instance v10, Llc7;
+0164: invoke-direct v10, v9, Llc7;-><init>(Ljava/lang/Object;)V
+016a: return-object v10

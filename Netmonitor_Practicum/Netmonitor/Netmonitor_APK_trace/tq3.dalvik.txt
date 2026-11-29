@@ -1,0 +1,20 @@
+classes.dex Ltq3;
+
+METHOD <init> (Lsc1; Lnq3; Lsc;)V
+0000: invoke-virtual v1, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0006: invoke-virtual v2, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+000c: invoke-virtual v3, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0012: invoke-direct v0, Ljava/lang/Object;-><init>()V
+0018: iput-object v1, v0, Ltq3;->a Lsc1;
+001c: iput-object v2, v0, Ltq3;->b Lnq3;
+0020: iput-object v3, v0, Ltq3;->c Lsc;
+0024: return-void 
+
+METHOD a ()Lso1;
+0000: iget-object v0, v0, Ltq3;->d Luo1;
+0004: if-eqz v0, +003h
+0008: return-object v0
+000a: const-string v0, "fetchAndActivateDeferredResult"
+000e: invoke-static v0, Loq4;->Y(Ljava/lang/String;)V
+0014: const/4 v0, 0
+0016: throw v0

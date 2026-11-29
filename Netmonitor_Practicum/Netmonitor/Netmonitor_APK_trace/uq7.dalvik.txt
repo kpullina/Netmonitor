@@ -1,0 +1,73 @@
+classes3.dex Luq7;
+
+METHOD <clinit> ()V
+0000: new-instance v0, Ltq7;
+0004: invoke-direct v0, Ljava/lang/Object;-><init>()V
+000a: sput-object v0, Luq7;->Companion Ltq7;
+000e: new-instance v0, Lie6;
+0012: const/16 v1, 23
+0016: invoke-direct v0, v1, Lie6;-><init>(B)V
+001c: sget-object v1, Li25;->c Li25;
+0020: invoke-static v1, v0, Lrf;->G(Li25; Lkotlin/jvm/functions/Function0;)Lmz4;
+0026: move-result-object v0
+0028: const/4 v1, 1
+002a: new-array v1, v1, [Lmz4;
+002e: const/4 v2, 0
+0030: aput-object v0, v1, v2
+0034: sput-object v1, Luq7;->b [Lmz4;
+0038: return-void 
+
+METHOD <init> ()V
+0000: invoke-direct v1, Ljava/lang/Object;-><init>()V
+0006: sget-object v0, Ljf3;->b Ljf3;
+000a: iput-object v0, v1, Luq7;->a Ljava/util/List;
+000e: return-void 
+
+METHOD <init> (I Ljava/util/List;)V
+0000: and-int/lit8 v0, v3, 1
+0004: const/4 v1, 1
+0006: if-ne v1, v0, +008h
+000a: invoke-direct v2, Ljava/lang/Object;-><init>()V
+0010: iput-object v4, v2, Luq7;->a Ljava/util/List;
+0014: return-void 
+0016: sget-object v2, Lsq7;->a Lsq7;
+001a: invoke-virtual v2, Lsq7;->getDescriptor()Lyt7;
+0020: move-result-object v2
+0022: invoke-static v3, v1, v2, Lj9b;->J(I I Lyt7;)V
+0028: const/4 v2, 0
+002a: throw v2
+
+METHOD equals (Ljava/lang/Object;)Z
+0000: const/4 v0, 1
+0002: if-ne v3, v4, +003h
+0006: return v0
+0008: instance-of v1, v4, Luq7;
+000c: const/4 v2, 0
+000e: if-nez v1, +003h
+0012: return v2
+0014: check-cast v4, Luq7;
+0018: iget-object v3, v3, Luq7;->a Ljava/util/List;
+001c: iget-object v4, v4, Luq7;->a Ljava/util/List;
+0020: invoke-static v3, v4, Loq4;->o(Ljava/lang/Object; Ljava/lang/Object;)Z
+0026: move-result v3
+0028: if-nez v3, +003h
+002c: return v2
+002e: return v0
+
+METHOD hashCode ()I
+0000: iget-object v0, v0, Luq7;->a Ljava/util/List;
+0004: invoke-virtual v0, Ljava/lang/Object;->hashCode()I
+000a: move-result v0
+000c: return v0
+
+METHOD toString ()Ljava/lang/String;
+0000: new-instance v0, Ljava/lang/StringBuilder;
+0004: const-string v1, "SearchResponse(networks="
+0008: invoke-direct v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000e: iget-object v2, v2, Luq7;->a Ljava/util/List;
+0012: invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+0018: const-string v2, ")"
+001c: invoke-virtual v0, v2, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0022: invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0028: move-result-object v2
+002a: return-object v2

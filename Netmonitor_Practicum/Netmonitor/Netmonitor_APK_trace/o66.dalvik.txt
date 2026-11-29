@@ -1,0 +1,5 @@
+classes3.dex Lo66;
+
+METHOD serializer ()Llw4;
+0000: sget-object v0, Ln66;->a Ln66;
+0004: return-object v0

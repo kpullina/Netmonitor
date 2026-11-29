@@ -1,0 +1,297 @@
+classes.dex Ltj8;
+
+METHOD <init> (Lsj8;)V
+0000: invoke-direct v0, Ljava/lang/Object;-><init>()V
+0006: iput-object v1, v0, Ltj8;->a Lsj8;
+000a: return-void 
+
+METHOD a (I)Ljava/util/List;
+0000: iget-object v2, v2, Ltj8;->a Lsj8;
+0004: iget-object v2, v2, Lsj8;->a Landroid/telephony/TelephonyManager;
+0008: const v0, 2147483647
+000e: if-ne v0, v3, +007h
+0012: invoke-virtual v2, Landroid/telephony/TelephonyManager;->getAllCellInfo()Ljava/util/List;
+0018: move-result-object v2
+001a: return-object v2
+001c: sget-object v0, Lrj8;->k Ljava/lang/reflect/Method;
+0020: invoke-static v3, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0026: move-result-object v3
+0028: filled-new-array v3, [Ljava/lang/Object;
+002e: move-result-object v3
+0030: const/4 v1, 0
+0032: invoke-static v2, v0, v1, v3, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0038: move-result-object v2
+003a: check-cast v2, Ljava/util/List;
+003e: return-object v2
+
+METHOD b (I)Landroid/telephony/CellLocation;
+0000: iget-object v2, v2, Ltj8;->a Lsj8;
+0004: iget-object v2, v2, Lsj8;->a Landroid/telephony/TelephonyManager;
+0008: const/4 v0, 0
+000a: const v1, 2147483647
+0010: if-ne v1, v3, +00ch
+0014: invoke-virtual v2, Landroid/telephony/TelephonyManager;->getCellLocation()Landroid/telephony/CellLocation;
+001a: move-result-object v2
+001c: return-object v2
+001e: move-exception v2
+0020: invoke-static v2, Lmr8;->a(Ljava/lang/Exception;)V
+0026: return-object v0
+0028: sget-object v1, Lrj8;->j Ljava/lang/reflect/Method;
+002c: invoke-static v3, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0032: move-result-object v3
+0034: filled-new-array v3, [Ljava/lang/Object;
+003a: move-result-object v3
+003c: invoke-static v2, v1, v0, v3, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0042: move-result-object v2
+0044: check-cast v2, Landroid/telephony/CellLocation;
+0048: return-object v2
+
+METHOD c (I)Ljava/lang/Integer;
+0000: iget-object v4, v4, Ltj8;->a Lsj8;
+0004: iget-object v0, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0008: const v1, 2147483647
+000e: if-ne v1, v5, +00bh
+0012: invoke-virtual v0, Landroid/telephony/TelephonyManager;->getDataNetworkType()I
+0018: move-result v4
+001a: invoke-static v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0020: move-result-object v4
+0022: return-object v4
+0024: sget v1, Landroid/os/Build$VERSION;->SDK_INT I
+0028: const/16 v2, 29
+002c: const/4 v3, 0
+002e: if-lt v1, v2, +014h
+0032: invoke-virtual v4, v5, Lsj8;->a(I)Lsj8;
+0038: move-result-object v4
+003a: if-eqz v4, +00dh
+003e: iget-object v4, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0042: invoke-virtual v4, Landroid/telephony/TelephonyManager;->getDataNetworkType()I
+0048: move-result v4
+004a: invoke-static v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0050: move-result-object v4
+0052: return-object v4
+0054: return-object v3
+0056: sget-object v4, Lrj8;->f Ljava/lang/reflect/Method;
+005a: invoke-static v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0060: move-result-object v5
+0062: filled-new-array v5, [Ljava/lang/Object;
+0068: move-result-object v5
+006a: invoke-static v0, v4, v3, v5, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0070: move-result-object v4
+0072: check-cast v4, Ljava/lang/Integer;
+0076: return-object v4
+
+METHOD d (I)Ljava/lang/String;
+0000: iget-object v4, v4, Ltj8;->a Lsj8;
+0004: iget-object v0, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0008: const v1, 2147483647
+000e: if-ne v1, v5, +007h
+0012: invoke-virtual v0, Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;
+0018: move-result-object v4
+001a: return-object v4
+001c: sget v1, Landroid/os/Build$VERSION;->SDK_INT I
+0020: const/16 v2, 29
+0024: const/4 v3, 0
+0026: if-lt v1, v2, +010h
+002a: invoke-virtual v4, v5, Lsj8;->a(I)Lsj8;
+0030: move-result-object v4
+0032: if-eqz v4, +009h
+0036: iget-object v4, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+003a: invoke-virtual v4, Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;
+0040: move-result-object v4
+0042: return-object v4
+0044: return-object v3
+0046: sget-object v4, Lrj8;->h Ljava/lang/reflect/Method;
+004a: invoke-static v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0050: move-result-object v5
+0052: filled-new-array v5, [Ljava/lang/Object;
+0058: move-result-object v5
+005a: invoke-static v0, v4, v3, v5, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0060: move-result-object v4
+0062: check-cast v4, Ljava/lang/String;
+0066: return-object v4
+
+METHOD e (I)Ljava/lang/String;
+0000: iget-object v4, v4, Ltj8;->a Lsj8;
+0004: iget-object v0, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0008: const v1, 2147483647
+000e: if-ne v1, v5, +007h
+0012: invoke-virtual v0, Landroid/telephony/TelephonyManager;->getNetworkOperatorName()Ljava/lang/String;
+0018: move-result-object v4
+001a: return-object v4
+001c: sget v1, Landroid/os/Build$VERSION;->SDK_INT I
+0020: const/16 v2, 29
+0024: const/4 v3, 0
+0026: if-lt v1, v2, +010h
+002a: invoke-virtual v4, v5, Lsj8;->a(I)Lsj8;
+0030: move-result-object v4
+0032: if-eqz v4, +009h
+0036: iget-object v4, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+003a: invoke-virtual v4, Landroid/telephony/TelephonyManager;->getNetworkOperatorName()Ljava/lang/String;
+0040: move-result-object v4
+0042: return-object v4
+0044: return-object v3
+0046: sget-object v4, Lrj8;->i Ljava/lang/reflect/Method;
+004a: invoke-static v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0050: move-result-object v5
+0052: filled-new-array v5, [Ljava/lang/Object;
+0058: move-result-object v5
+005a: invoke-static v0, v4, v3, v5, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0060: move-result-object v4
+0062: check-cast v4, Ljava/lang/String;
+0066: return-object v4
+
+METHOD f (I)Ljava/lang/Integer;
+0000: iget-object v4, v4, Ltj8;->a Lsj8;
+0004: iget-object v0, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0008: const v1, 2147483647
+000e: if-ne v1, v5, +00bh
+0012: invoke-virtual v0, Landroid/telephony/TelephonyManager;->getNetworkType()I
+0018: move-result v4
+001a: invoke-static v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0020: move-result-object v4
+0022: return-object v4
+0024: sget v1, Landroid/os/Build$VERSION;->SDK_INT I
+0028: const/16 v2, 29
+002c: const/4 v3, 0
+002e: if-lt v1, v2, +014h
+0032: invoke-virtual v4, v5, Lsj8;->a(I)Lsj8;
+0038: move-result-object v4
+003a: if-eqz v4, +00dh
+003e: iget-object v4, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0042: invoke-virtual v4, Landroid/telephony/TelephonyManager;->getNetworkType()I
+0048: move-result v4
+004a: invoke-static v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0050: move-result-object v4
+0052: return-object v4
+0054: return-object v3
+0056: sget-object v4, Lrj8;->e Ljava/lang/reflect/Method;
+005a: invoke-static v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0060: move-result-object v5
+0062: filled-new-array v5, [Ljava/lang/Object;
+0068: move-result-object v5
+006a: invoke-static v0, v4, v3, v5, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0070: move-result-object v4
+0072: check-cast v4, Ljava/lang/Integer;
+0076: return-object v4
+
+METHOD g (I)Landroid/telephony/ServiceState;
+0000: sget v0, Landroid/os/Build$VERSION;->SDK_INT I
+0004: const/16 v1, 26
+0008: iget-object v4, v4, Ltj8;->a Lsj8;
+000c: const v2, 2147483647
+0012: const/4 v3, 0
+0014: if-lt v0, v1, +014h
+0018: if-ne v2, v5, +007h
+001c: invoke-virtual v4, Lsj8;->b()Landroid/telephony/ServiceState;
+0022: move-result-object v4
+0024: return-object v4
+0026: invoke-virtual v4, v5, Lsj8;->a(I)Lsj8;
+002c: move-result-object v4
+002e: if-eqz v4, +009h
+0032: invoke-virtual v4, Lsj8;->b()Landroid/telephony/ServiceState;
+0038: move-result-object v4
+003a: return-object v4
+003c: if-ne v2, v5, +003h
+0040: return-object v3
+0042: iget-object v4, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0046: sget-object v0, Lrj8;->l Ljava/lang/reflect/Method;
+004a: invoke-static v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0050: move-result-object v5
+0052: filled-new-array v5, [Ljava/lang/Object;
+0058: move-result-object v5
+005a: invoke-static v4, v0, v3, v5, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0060: move-result-object v4
+0062: check-cast v4, Landroid/telephony/ServiceState;
+0066: return-object v4
+
+METHOD h (I)Landroid/telephony/SignalStrength;
+0000: sget v0, Landroid/os/Build$VERSION;->SDK_INT I
+0004: const/16 v1, 27
+0008: if-lt v0, v1, +01dh
+000c: const v0, 2147483647
+0012: iget-object v2, v2, Ltj8;->a Lsj8;
+0016: if-ne v0, v3, +009h
+001a: iget-object v2, v2, Lsj8;->a Landroid/telephony/TelephonyManager;
+001e: invoke-static v2, Lho0;->g(Landroid/telephony/TelephonyManager;)Landroid/telephony/SignalStrength;
+0024: move-result-object v2
+0026: return-object v2
+0028: invoke-virtual v2, v3, Lsj8;->a(I)Lsj8;
+002e: move-result-object v2
+0030: if-eqz v2, +009h
+0034: iget-object v2, v2, Lsj8;->a Landroid/telephony/TelephonyManager;
+0038: invoke-static v2, Lho0;->g(Landroid/telephony/TelephonyManager;)Landroid/telephony/SignalStrength;
+003e: move-result-object v2
+0040: return-object v2
+0042: const/4 v2, 0
+0044: return-object v2
+
+METHOD i (I)Ljava/lang/Integer;
+0000: iget-object v4, v4, Ltj8;->a Lsj8;
+0004: iget-object v0, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0008: const v1, 2147483647
+000e: if-ne v1, v5, +00bh
+0012: invoke-virtual v0, Landroid/telephony/TelephonyManager;->getVoiceNetworkType()I
+0018: move-result v4
+001a: invoke-static v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0020: move-result-object v4
+0022: return-object v4
+0024: sget v1, Landroid/os/Build$VERSION;->SDK_INT I
+0028: const/16 v2, 29
+002c: const/4 v3, 0
+002e: if-lt v1, v2, +014h
+0032: invoke-virtual v4, v5, Lsj8;->a(I)Lsj8;
+0038: move-result-object v4
+003a: if-eqz v4, +00dh
+003e: iget-object v4, v4, Lsj8;->a Landroid/telephony/TelephonyManager;
+0042: invoke-virtual v4, Landroid/telephony/TelephonyManager;->getVoiceNetworkType()I
+0048: move-result v4
+004a: invoke-static v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0050: move-result-object v4
+0052: return-object v4
+0054: return-object v3
+0056: sget-object v4, Lrj8;->g Ljava/lang/reflect/Method;
+005a: invoke-static v5, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+0060: move-result-object v5
+0062: filled-new-array v5, [Ljava/lang/Object;
+0068: move-result-object v5
+006a: invoke-static v0, v4, v3, v5, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0070: move-result-object v4
+0072: check-cast v4, Ljava/lang/Integer;
+0076: return-object v4
+
+METHOD j (I)Ljava/lang/Boolean;
+0000: iget-object v2, v2, Ltj8;->a Lsj8;
+0004: iget-object v2, v2, Lsj8;->a Landroid/telephony/TelephonyManager;
+0008: const v0, 2147483647
+000e: if-ne v0, v3, +00bh
+0012: invoke-virtual v2, Landroid/telephony/TelephonyManager;->isNetworkRoaming()Z
+0018: move-result v2
+001a: invoke-static v2, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+0020: move-result-object v2
+0022: return-object v2
+0024: sget-object v0, Lrj8;->d Ljava/lang/reflect/Method;
+0028: invoke-static v3, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+002e: move-result-object v3
+0030: filled-new-array v3, [Ljava/lang/Object;
+0036: move-result-object v3
+0038: const/4 v1, 0
+003a: invoke-static v2, v0, v1, v3, Lm57;->K(Ljava/lang/Object; Ljava/lang/reflect/Method; Ljava/lang/Object; [Ljava/lang/Object;)Ljava/lang/Object;
+0040: move-result-object v2
+0042: check-cast v2, Ljava/lang/Boolean;
+0046: return-object v2
+
+METHOD k (Landroid/telephony/PhoneStateListener; I I)V
+0000: const v0, 2147483647
+0006: iget-object v2, v2, Ltj8;->a Lsj8;
+000a: if-eq v0, v5, +013h
+000e: sget v0, Landroid/os/Build$VERSION;->SDK_INT I
+0012: const/16 v1, 29
+0016: if-ge v0, v1, +003h
+001a: goto +bh
+001c: invoke-virtual v2, v5, Lsj8;->a(I)Lsj8;
+0022: move-result-object v2
+0024: if-eqz v2, +005h
+0028: invoke-virtual v2, v3, v4, v5, Lsj8;->c(Landroid/telephony/PhoneStateListener; I I)V
+002e: return-void 
+0030: invoke-virtual v2, v3, v4, v5, Lsj8;->c(Landroid/telephony/PhoneStateListener; I I)V
+0036: return-void 

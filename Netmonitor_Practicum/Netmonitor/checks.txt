@@ -1,0 +1,19 @@
+test_atomic_bad_input (test_core.Tests.test_atomic_bad_input) ... ok
+test_csv_roundtrip (test_core.Tests.test_csv_roundtrip) ... ok
+test_distinct_sources_preserved (test_core.Tests.test_distinct_sources_preserved) ... ok
+test_invalid_coordinate_and_lte_id (test_core.Tests.test_invalid_coordinate_and_lte_id) ... ok
+test_leading_zero (test_core.Tests.test_leading_zero) ... ok
+test_literal_search (test_core.Tests.test_literal_search) ... ok
+test_real_source (test_core.Tests.test_real_source) ... ok
+test_three_digit_mnc (test_core.Tests.test_three_digit_mnc) ... ok
+test_v3_order_and_unknown_coords (test_core.Tests.test_v3_order_and_unknown_coords) ... ok
+test_lookup_identity_is_scoped (test_sources.Sources.test_lookup_identity_is_scoped) ... ok
+test_published (test_sources.Sources.test_published) ... ok
+test_response_contract (test_sources.Sources.test_response_contract) ... ok
+test_short_other_and_invalid_digits (test_sources.Sources.test_short_other_and_invalid_digits) ... ok
+test_three_digit_mnc (test_sources.Sources.test_three_digit_mnc) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.018s
+
+OK

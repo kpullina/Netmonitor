@@ -1,0 +1,165 @@
+classes3.dex Lq66;
+
+METHOD <clinit> ()V
+0000: new-instance v0, Lo66;
+0004: invoke-direct v0, Ljava/lang/Object;-><init>()V
+000a: sput-object v0, Lq66;->Companion Lo66;
+000e: new-instance v0, Lfi3;
+0012: const/16 v1, 23
+0016: invoke-direct v0, v1, Lfi3;-><init>(B)V
+001c: sget-object v1, Li25;->c Li25;
+0020: invoke-static v1, v0, Lrf;->G(Li25; Lkotlin/jvm/functions/Function0;)Lmz4;
+0026: move-result-object v0
+0028: const/4 v1, 6
+002a: new-array v1, v1, [Lmz4;
+002e: const/4 v2, 0
+0030: const/4 v3, 0
+0032: aput-object v3, v1, v2
+0036: const/4 v2, 1
+0038: aput-object v3, v1, v2
+003c: const/4 v2, 2
+003e: aput-object v3, v1, v2
+0042: const/4 v2, 3
+0044: aput-object v3, v1, v2
+0048: const/4 v2, 4
+004a: aput-object v0, v1, v2
+004e: const/4 v0, 5
+0050: aput-object v3, v1, v0
+0054: sput-object v1, Lq66;->g [Lmz4;
+0058: return-void 
+
+METHOD <init> (I I I Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String;)V
+0000: and-int/lit8 v0, v4, 19
+0004: const/4 v1, 0
+0006: const/16 v2, 19
+000a: if-ne v2, v0, +027h
+000e: invoke-direct v3, Ljava/lang/Object;-><init>()V
+0014: iput v5, v3, Lq66;->a I
+0018: iput v6, v3, Lq66;->b I
+001c: and-int/lit8 v5, v4, 4
+0020: if-nez v5, +005h
+0024: iput-object v1, v3, Lq66;->c Ljava/lang/String;
+0028: goto +3h
+002a: iput-object v7, v3, Lq66;->c Ljava/lang/String;
+002e: and-int/lit8 v5, v4, 8
+0032: if-nez v5, +005h
+0036: iput-object v1, v3, Lq66;->d Ljava/lang/String;
+003a: goto +3h
+003c: iput-object v8, v3, Lq66;->d Ljava/lang/String;
+0040: iput-object v9, v3, Lq66;->e Ljava/util/List;
+0044: and-int/lit8 v4, v4, 32
+0048: if-nez v4, +005h
+004c: iput-object v1, v3, Lq66;->f Ljava/lang/String;
+0050: return-void 
+0052: iput-object v10, v3, Lq66;->f Ljava/lang/String;
+0056: return-void 
+0058: sget-object v3, Ln66;->a Ln66;
+005c: invoke-virtual v3, Ln66;->getDescriptor()Lyt7;
+0062: move-result-object v3
+0064: invoke-static v4, v2, v3, Lj9b;->J(I I Lyt7;)V
+006a: throw v1
+
+METHOD equals (Ljava/lang/Object;)Z
+0000: const/4 v0, 1
+0002: if-ne v4, v5, +003h
+0006: return v0
+0008: instance-of v1, v5, Lq66;
+000c: const/4 v2, 0
+000e: if-nez v1, +003h
+0012: return v2
+0014: check-cast v5, Lq66;
+0018: iget v1, v4, Lq66;->a I
+001c: iget v3, v5, Lq66;->a I
+0020: if-eq v1, v3, +003h
+0024: return v2
+0026: iget v1, v4, Lq66;->b I
+002a: iget v3, v5, Lq66;->b I
+002e: if-eq v1, v3, +003h
+0032: return v2
+0034: iget-object v1, v4, Lq66;->c Ljava/lang/String;
+0038: iget-object v3, v5, Lq66;->c Ljava/lang/String;
+003c: invoke-static v1, v3, Loq4;->o(Ljava/lang/Object; Ljava/lang/Object;)Z
+0042: move-result v1
+0044: if-nez v1, +003h
+0048: return v2
+004a: iget-object v1, v4, Lq66;->d Ljava/lang/String;
+004e: iget-object v3, v5, Lq66;->d Ljava/lang/String;
+0052: invoke-static v1, v3, Loq4;->o(Ljava/lang/Object; Ljava/lang/Object;)Z
+0058: move-result v1
+005a: if-nez v1, +003h
+005e: return v2
+0060: iget-object v1, v4, Lq66;->e Ljava/util/List;
+0064: iget-object v3, v5, Lq66;->e Ljava/util/List;
+0068: invoke-static v1, v3, Loq4;->o(Ljava/lang/Object; Ljava/lang/Object;)Z
+006e: move-result v1
+0070: if-nez v1, +003h
+0074: return v2
+0076: iget-object v4, v4, Lq66;->f Ljava/lang/String;
+007a: iget-object v5, v5, Lq66;->f Ljava/lang/String;
+007e: invoke-static v4, v5, Loq4;->o(Ljava/lang/Object; Ljava/lang/Object;)Z
+0084: move-result v4
+0086: if-nez v4, +003h
+008a: return v2
+008c: return v0
+
+METHOD hashCode ()I
+0000: iget v0, v4, Lq66;->a I
+0004: invoke-static v0, Ljava/lang/Integer;->hashCode(I)I
+000a: move-result v0
+000c: const/16 v1, 31
+0010: mul-int/2addr v0, v1
+0012: iget v2, v4, Lq66;->b I
+0016: invoke-static v2, v0, v1, Llr3;->b(I I I)I
+001c: move-result v0
+001e: const/4 v2, 0
+0020: iget-object v3, v4, Lq66;->c Ljava/lang/String;
+0024: if-nez v3, +004h
+0028: move v3, v2
+002a: goto +5h
+002c: invoke-virtual v3, Ljava/lang/String;->hashCode()I
+0032: move-result v3
+0034: add-int/2addr v0, v3
+0036: mul-int/2addr v0, v1
+0038: iget-object v3, v4, Lq66;->d Ljava/lang/String;
+003c: if-nez v3, +004h
+0040: move v3, v2
+0042: goto +5h
+0044: invoke-virtual v3, Ljava/lang/String;->hashCode()I
+004a: move-result v3
+004c: add-int/2addr v0, v3
+004e: mul-int/2addr v0, v1
+0050: iget-object v3, v4, Lq66;->e Ljava/util/List;
+0054: invoke-static v0, v1, v3, Lgl8;->d(I I Ljava/util/List;)I
+005a: move-result v0
+005c: iget-object v4, v4, Lq66;->f Ljava/lang/String;
+0060: if-nez v4, +003h
+0064: goto +5h
+0066: invoke-virtual v4, Ljava/lang/String;->hashCode()I
+006c: move-result v2
+006e: add-int/2addr v0, v2
+0070: return v0
+
+METHOD toString ()Ljava/lang/String;
+0000: const-string v0, ", mnc="
+0004: const-string v1, ", country="
+0008: const-string v2, "Network(mcc="
+000c: iget v3, v5, Lq66;->a I
+0010: iget v4, v5, Lq66;->b I
+0014: invoke-static v2, v3, v0, v4, v1, Llr3;->x(Ljava/lang/String; I Ljava/lang/String; I Ljava/lang/String;)Ljava/lang/StringBuilder;
+001a: move-result-object v0
+001c: const-string v1, ", name="
+0020: const-string v2, ", cells="
+0024: iget-object v3, v5, Lq66;->c Ljava/lang/String;
+0028: iget-object v4, v5, Lq66;->d Ljava/lang/String;
+002c: invoke-static v0, v3, v1, v4, v2, Lr78;->C(Ljava/lang/StringBuilder; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V
+0032: iget-object v1, v5, Lq66;->e Ljava/util/List;
+0036: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+003c: const-string v1, ", plmnId="
+0040: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0046: iget-object v5, v5, Lq66;->f Ljava/lang/String;
+004a: invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0050: const-string v5, ")"
+0054: invoke-virtual v0, v5, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+005a: invoke-virtual v0, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+0060: move-result-object v5
+0062: return-object v5

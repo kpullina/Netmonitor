@@ -1,0 +1,337 @@
+classes3.dex Lbl5;
+
+METHOD <init> (Lpk5; Lt06; B)V
+0000: iput-byte v3, v0, Lbl5;->b B
+0004: iput-object v1, v0, Lbl5;->c Lpk5;
+0008: iput-object v2, v0, Lbl5;->d Lt06;
+000c: invoke-direct v0, Ljava/lang/Object;-><init>()V
+0012: return-void 
+
+METHOD emit (Ljava/lang/Object; Lya1;)Ljava/lang/Object;
+0000: move-object/from16 v0, v16
+0004: iget-byte v1, v0, Lbl5;->b B
+0008: sget-object v2, Ljf3;->b Ljf3;
+000c: const/high16 v3, 1056964608
+0010: sget-object v4, Lz09;->a Lz09;
+0014: iget-object v5, v0, Lbl5;->c Lpk5;
+0018: iget-object v0, v0, Lbl5;->d Lt06;
+001c: const/4 v6, 0
+001e: packed-switch v1, +0000275h
+0024: move-object/from16 v1, v17
+0028: check-cast v1, Landroid/location/Location;
+002c: if-eqz v1, +0cbh
+0030: sget-object v2, Lil5;->a Lsb3;
+0034: invoke-interface v0, Lca8;->getValue()Ljava/lang/Object;
+003a: move-result-object v0
+003c: move-object v7, v0
+003e: check-cast v7, Lqf4;
+0042: invoke-virtual v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0048: const/high16 v0, 1065353216
+004c: invoke-static v0, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+0052: move-result-object v14
+0054: invoke-virtual v1, Landroid/location/Location;->hasAccuracy()Z
+005a: move-result v2
+005c: iget-object v8, v5, Lpk5;->g Lsf4;
+0060: const/4 v15, 1
+0062: if-eqz v2, +03fh
+0066: if-nez v8, +030h
+006a: if-eqz v7, +02ah
+006e: invoke-static v1, Lyf7;->w(Landroid/location/Location;)Lsx4;
+0074: move-result-object v8
+0076: invoke-virtual v1, Landroid/location/Location;->getAccuracy()F
+007c: move-result v2
+007e: float-to-double v9, v2
+0080: sget v11, Lpk5;->s I
+0084: iget-object v2, v5, Lpk5;->a Landroid/content/Context;
+0088: invoke-virtual v2, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+008e: move-result-object v2
+0090: invoke-virtual v2, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
+0096: move-result-object v2
+0098: invoke-static v15, v0, v2, Landroid/util/TypedValue;->applyDimension(I F Landroid/util/DisplayMetrics;)F
+009e: move-result v0
+00a0: invoke-static v0, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+00a6: move-result-object v12
+00a8: sget v0, Lpk5;->t I
+00ac: invoke-static v0, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+00b2: move-result-object v13
+00b4: invoke-interface/range v7 ... v14, Lqf4;->l(Lsx4; D I Ljava/lang/Float; Ljava/lang/Integer; Ljava/lang/Float;)Lsf4;
+00ba: move-result-object v0
+00bc: goto +2h
+00be: move-object v0, v6
+00c0: iput-object v0, v5, Lpk5;->g Lsf4;
+00c4: goto +17h
+00c6: invoke-static v1, Lyf7;->w(Landroid/location/Location;)Lsx4;
+00cc: move-result-object v0
+00ce: invoke-virtual v1, Landroid/location/Location;->getAccuracy()F
+00d4: move-result v2
+00d6: float-to-double v9, v2
+00d8: invoke-interface v8, v9, v10, v0, Lsf4;->k(D Lsx4;)V
+00de: goto +ah
+00e0: if-eqz v8, +007h
+00e4: if-eqz v7, +005h
+00e8: invoke-interface v7, v8, Lqf4;->q(Lsf4;)V
+00ee: iput-object v6, v5, Lpk5;->g Lsf4;
+00f2: invoke-static v1, Lyf7;->w(Landroid/location/Location;)Lsx4;
+00f8: move-result-object v8
+00fa: invoke-virtual v1, Landroid/location/Location;->hasBearing()Z
+0100: move-result v0
+0102: if-eqz v0, +003h
+0106: goto +2h
+0108: move-object v1, v6
+010a: if-eqz v1, +00bh
+010e: invoke-virtual v1, Landroid/location/Location;->getBearing()F
+0114: move-result v0
+0116: invoke-static v0, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+011c: move-result-object v0
+011e: goto +2h
+0120: move-object v0, v6
+0122: if-eqz v0, +010h
+0126: new-instance v1, Lhk5;
+012a: const/4 v2, 0
+012c: invoke-direct v1, v5, v2, Lhk5;-><init>(Lpk5; B)V
+0132: new-instance v2, Lkp5;
+0136: invoke-direct v2, v3, Lkp5;-><init>(F)V
+013c: move-object v11, v1
+013e: move-object v12, v2
+0140: goto +ch
+0142: new-instance v1, Lhk5;
+0146: invoke-direct v1, v5, v15, Lhk5;-><init>(Lpk5; B)V
+014c: new-instance v2, Lkp5;
+0150: invoke-direct v2, v3, Lkp5;-><init>(F)V
+0156: goto -dh
+0158: iget-object v1, v5, Lpk5;->f Luf4;
+015c: const/4 v2, 0
+015e: if-nez v1, +01ah
+0162: if-eqz v7, +015h
+0166: if-eqz v0, +006h
+016a: invoke-virtual v0, Ljava/lang/Float;->floatValue()F
+0170: move-result v2
+0172: invoke-static v2, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+0178: move-result-object v13
+017a: const/4 v14, 0
+017c: const/16 v15, 262
+0180: const/4 v9, 0
+0182: const/4 v10, 0
+0184: invoke-static/range v7 ... v15, Lqf4;->a(Lqf4; Lsx4; Ljava/lang/String; Ljava/lang/String; Lkotlin/jvm/functions/Function0; Lkp5; Ljava/lang/Float; Ljava/lang/Object; I)Luf4;
+018a: move-result-object v6
+018c: iput-object v6, v5, Lpk5;->f Luf4;
+0190: goto +13h
+0192: invoke-interface v1, v8, Luf4;->c(Lsx4;)V
+0198: invoke-interface v1, v11, Luf4;->d(Lkotlin/jvm/functions/Function0;)V
+019e: invoke-interface v1, v12, Luf4;->e(Lkp5;)V
+01a4: if-eqz v0, +006h
+01a8: invoke-virtual v0, Ljava/lang/Float;->floatValue()F
+01ae: move-result v2
+01b0: invoke-interface v1, v2, Luf4;->g(F)V
+01b6: if-eqz v7, +029h
+01ba: invoke-interface v7, Lqf4;->invalidate()V
+01c0: goto +24h
+01c2: sget-object v1, Lil5;->a Lsb3;
+01c6: invoke-interface v0, Lca8;->getValue()Ljava/lang/Object;
+01cc: move-result-object v0
+01ce: check-cast v0, Lqf4;
+01d2: iget-object v1, v5, Lpk5;->g Lsf4;
+01d6: if-eqz v1, +007h
+01da: if-eqz v0, +005h
+01de: invoke-interface v0, v1, Lqf4;->q(Lsf4;)V
+01e4: iput-object v6, v5, Lpk5;->g Lsf4;
+01e8: iget-object v1, v5, Lpk5;->f Luf4;
+01ec: if-eqz v1, +007h
+01f0: if-eqz v0, +005h
+01f4: invoke-interface v0, v1, Lqf4;->e(Luf4;)V
+01fa: iput-object v6, v5, Lpk5;->f Luf4;
+01fe: if-eqz v0, +005h
+0202: invoke-interface v0, Lqf4;->invalidate()V
+0208: return-object v4
+020a: move-object/from16 v1, v17
+020e: check-cast v1, Lno5;
+0212: iget-object v2, v1, Lno5;->b Ljava/util/List;
+0216: invoke-interface v2, Ljava/util/List;->isEmpty()Z
+021c: move-result v2
+021e: if-eqz v2, +00eh
+0222: sget-object v1, Lil5;->a Lsb3;
+0226: invoke-interface v0, Lca8;->getValue()Ljava/lang/Object;
+022c: move-result-object v0
+022e: check-cast v0, Lqf4;
+0232: invoke-virtual v5, v0, Lpk5;->a(Lqf4;)V
+0238: goto +16h
+023a: sget-object v2, Lil5;->a Lsb3;
+023e: invoke-interface v0, Lca8;->getValue()Ljava/lang/Object;
+0244: move-result-object v0
+0246: check-cast v0, Lqf4;
+024a: iget-object v1, v1, Lno5;->b Ljava/util/List;
+024e: move-object/from16 v2, v18
+0252: invoke-virtual v5, v0, v1, v2, Lpk5;->e(Lqf4; Ljava/util/List; Lya1;)Ljava/lang/Object;
+0258: move-result-object v0
+025a: sget-object v1, Ltc1;->b Ltc1;
+025e: if-ne v0, v1, +003h
+0262: move-object v4, v0
+0264: return-object v4
+0266: move-object/from16 v1, v17
+026a: check-cast v1, Lem5;
+026e: instance-of v7, v1, Ldm5;
+0272: if-eqz v7, +005h
+0276: check-cast v1, Ldm5;
+027a: goto +2h
+027c: move-object v1, v6
+027e: if-eqz v1, +004h
+0282: iget-object v2, v1, Ldm5;->b Ljava/util/List;
+0286: sget-object v1, Lil5;->a Lsb3;
+028a: invoke-interface v0, Lca8;->getValue()Ljava/lang/Object;
+0290: move-result-object v0
+0292: move-object v7, v0
+0294: check-cast v7, Lqf4;
+0298: invoke-virtual v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+029e: iget-object v0, v5, Lpk5;->m Ljava/util/LinkedHashMap;
+02a2: iget-object v1, v5, Lpk5;->l Ljava/util/ArrayList;
+02a6: iput-object v6, v5, Lpk5;->i Lmk5;
+02aa: if-eqz v7, +005h
+02ae: invoke-interface v7, v1, Lqf4;->j(Ljava/util/ArrayList;)V
+02b4: invoke-virtual v1, Ljava/util/ArrayList;->clear()V
+02ba: invoke-virtual v0, Ljava/util/LinkedHashMap;->clear()V
+02c0: invoke-interface v2, Ljava/util/List;->iterator()Ljava/util/Iterator;
+02c6: move-result-object v2
+02c8: invoke-interface v2, Ljava/util/Iterator;->hasNext()Z
+02ce: move-result v8
+02d0: if-eqz v8, +0b5h
+02d4: invoke-interface v2, Ljava/util/Iterator;->next()Ljava/lang/Object;
+02da: move-result-object v8
+02dc: check-cast v8, Lwl5;
+02e0: iget-object v9, v8, Lwl5;->c Ljava/util/List;
+02e4: iget-object v14, v8, Lwl5;->b Lvl5;
+02e8: check-cast v9, Ljava/lang/Iterable;
+02ec: new-instance v10, Ljava/util/ArrayList;
+02f0: const/16 v11, 10
+02f4: invoke-static v9, v11, Lvx0;->f0(Ljava/lang/Iterable; I)I
+02fa: move-result v11
+02fc: invoke-direct v10, v11, Ljava/util/ArrayList;-><init>(I)V
+0302: invoke-interface v9, Ljava/lang/Iterable;->iterator()Ljava/util/Iterator;
+0308: move-result-object v9
+030a: invoke-interface v9, Ljava/util/Iterator;->hasNext()Z
+0310: move-result v11
+0312: if-eqz v11, +06fh
+0316: invoke-interface v9, Ljava/util/Iterator;->next()Ljava/lang/Object;
+031c: move-result-object v11
+031e: check-cast v11, Lt63;
+0322: invoke-virtual v11, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0328: invoke-virtual v11, Ljava/lang/Enum;->ordinal()I
+032e: move-result v11
+0330: packed-switch v11, +00000f6h
+0336: invoke-static Lpi9;->c()V
+033c: move-object v4, v6
+033e: goto/16 +083h
+0342: const v11, -10453621
+0348: goto +4ch
+034a: const/high16 v11, -1703936
+034e: goto +49h
+0350: const/16 v11, -12032
+0354: goto +46h
+0356: const v11, -16734518
+035c: goto +42h
+035e: const v11, -10083197
+0364: goto +3eh
+0366: const v11, -16671244
+036c: goto +3ah
+036e: const v11, -1966054
+0374: goto +36h
+0376: const v11, -15688263
+037c: goto +32h
+037e: const v11, -15395563
+0384: goto +2eh
+0386: const/16 v11, -32256
+038a: goto +2bh
+038c: const v11, -16750671
+0392: goto +27h
+0394: const v11, -2479844
+039a: goto +23h
+039c: const v11, -11851667
+03a2: goto +1fh
+03a4: const v11, -16754689
+03aa: goto +1bh
+03ac: const v11, -16729770
+03b2: goto +17h
+03b4: const/16 v11, -14336
+03b8: goto +14h
+03ba: const v11, -65486
+03c0: goto +10h
+03c2: const v11, -16734639
+03c8: goto +ch
+03ca: const v11, -1965964
+03d0: goto +8h
+03d2: const v11, -34560
+03d8: goto +4h
+03da: const v11, -10541665
+03e0: invoke-static v11, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+03e6: move-result-object v11
+03e8: invoke-virtual v10, v11, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+03ee: goto -72h
+03f0: iget-object v9, v14, Lvl5;->a Ljava/lang/String;
+03f4: invoke-interface v0, v9, v10, Ljava/util/Map;->put(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;
+03fa: if-eqz v7, -099h
+03fe: iget-object v8, v8, Lwl5;->a Lsx4;
+0402: new-instance v11, Le4;
+0406: const/16 v9, 29
+040a: invoke-direct v11, v5, v10, v9, Le4;-><init>(Ljava/lang/Object; Ljava/lang/Object; B)V
+0410: new-instance v12, Lkp5;
+0414: invoke-direct v12, v3, Lkp5;-><init>(F)V
+041a: const/4 v13, 0
+041c: const/16 v15, 230
+0420: const/4 v9, 0
+0422: const/4 v10, 0
+0424: invoke-static/range v7 ... v15, Lqf4;->a(Lqf4; Lsx4; Ljava/lang/String; Ljava/lang/String; Lkotlin/jvm/functions/Function0; Lkp5; Ljava/lang/Float; Ljava/lang/Object; I)Luf4;
+042a: move-result-object v8
+042c: if-eqz v8, -0b2h
+0430: invoke-virtual v1, v8, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+0436: goto/16 -0b7h
+043a: if-eqz v7, +005h
+043e: invoke-interface v7, Lqf4;->invalidate()V
+0444: return-object v4
+0446: move-object/from16 v1, v17
+044a: check-cast v1, Lim5;
+044e: instance-of v3, v1, Lhm5;
+0452: if-eqz v3, +005h
+0456: move-object v6, v1
+0458: check-cast v6, Lhm5;
+045c: if-eqz v6, +004h
+0460: iget-object v2, v6, Lhm5;->c Ljava/util/ArrayList;
+0464: sget-object v1, Lil5;->a Lsb3;
+0468: invoke-interface v0, Lca8;->getValue()Ljava/lang/Object;
+046e: move-result-object v0
+0470: move-object v6, v0
+0472: check-cast v6, Lqf4;
+0476: invoke-virtual v5, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+047c: iget-object v0, v5, Lpk5;->k Ljava/util/ArrayList;
+0480: if-eqz v6, +005h
+0484: invoke-interface v6, v0, Lqf4;->j(Ljava/util/ArrayList;)V
+048a: invoke-virtual v0, Ljava/util/ArrayList;->clear()V
+0490: invoke-interface v2, Ljava/util/List;->iterator()Ljava/util/Iterator;
+0496: move-result-object v1
+0498: invoke-interface v1, Ljava/util/Iterator;->hasNext()Z
+049e: move-result v2
+04a0: if-eqz v2, +02eh
+04a4: invoke-interface v1, Ljava/util/Iterator;->next()Ljava/lang/Object;
+04aa: move-result-object v2
+04ac: check-cast v2, Lul5;
+04b0: if-eqz v6, -00ch
+04b4: iget-object v7, v2, Lul5;->p Lsx4;
+04b8: iget-object v8, v2, Lul5;->q Ljava/lang/String;
+04bc: iget-object v9, v2, Lul5;->r Ljava/lang/String;
+04c0: new-instance v10, Le4;
+04c4: const/16 v3, 28
+04c8: invoke-direct v10, v5, v2, v3, Le4;-><init>(Ljava/lang/Object; Ljava/lang/Object; B)V
+04ce: new-instance v11, Lkp5;
+04d2: const v3, 1063078339
+04d8: invoke-direct v11, v3, Lkp5;-><init>(F)V
+04de: iget-object v13, v2, Lul5;->s Lsl5;
+04e2: const/16 v14, 224
+04e6: const/4 v12, 0
+04e8: invoke-static/range v6 ... v14, Lqf4;->a(Lqf4; Lsx4; Ljava/lang/String; Ljava/lang/String; Lkotlin/jvm/functions/Function0; Lkp5; Ljava/lang/Float; Ljava/lang/Object; I)Luf4;
+04ee: move-result-object v2
+04f0: if-eqz v2, -02ch
+04f4: invoke-virtual v0, v2, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+04fa: goto -31h
+04fc: if-eqz v6, +005h
+0500: invoke-interface v6, Lqf4;->invalidate()V
+0506: return-object v4
+0508: packed-switch-payload 0 1 2
+051c: packed-switch-payload 0 1 2 3 4 5 6 7 8 9 a b c d e f 10 11 12 13 14

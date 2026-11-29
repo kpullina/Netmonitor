@@ -1,0 +1,93 @@
+classes3.dex Lqf4;
+
+METHOD a (Lqf4; Lsx4; Ljava/lang/String; Ljava/lang/String; Lkotlin/jvm/functions/Function0; Lkp5; Ljava/lang/Float; Ljava/lang/Object; I)Luf4;
+0000: move/from16 v0, v23
+0004: const/high16 v1, 1065353216
+0008: invoke-static v1, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+000e: move-result-object v1
+0010: sget-object v2, Ljava/lang/Boolean;->TRUE Ljava/lang/Boolean;
+0014: and-int/lit8 v3, v0, 2
+0018: const/4 v4, 0
+001a: if-eqz v3, +004h
+001e: move-object v7, v4
+0020: goto +3h
+0022: move-object/from16 v7, v17
+0026: and-int/lit8 v3, v0, 4
+002a: if-eqz v3, +004h
+002e: move-object v8, v4
+0030: goto +3h
+0032: move-object/from16 v8, v18
+0036: and-int/lit8 v3, v0, 32
+003a: if-eqz v3, +004h
+003e: move-object v11, v4
+0040: goto +3h
+0042: move-object/from16 v11, v21
+0046: and-int/lit8 v3, v0, 64
+004a: if-eqz v3, +004h
+004e: move-object v12, v4
+0050: goto +2h
+0052: move-object v12, v1
+0054: and-int/lit16 v1, v0, 128
+0058: if-eqz v1, +004h
+005c: move-object v13, v4
+005e: goto +2h
+0060: move-object v13, v2
+0062: and-int/lit16 v0, v0, 256
+0066: if-eqz v0, +00bh
+006a: move-object v14, v4
+006c: move-object v5, v15
+006e: move-object/from16 v6, v16
+0072: move-object/from16 v9, v19
+0076: move-object/from16 v10, v20
+007a: goto +4h
+007c: move-object/from16 v14, v22
+0080: goto -ah
+0082: invoke-interface/range v5 ... v14, Lqf4;->g(Lsx4; Ljava/lang/String; Ljava/lang/String; Lkotlin/jvm/functions/Function0; Lkp5; Ljava/lang/Float; Ljava/lang/Float; Ljava/lang/Boolean; Ljava/lang/Object;)Luf4;
+0088: move-result-object v15
+008a: return-object v15
+
+METHOD f (Lqf4; Lsx4; D I Ljava/lang/Integer;)Lsf4;
+0000: const/4 v7, 0
+0002: const/4 v5, 0
+0004: move-object v0, v8
+0006: move-object v1, v9
+0008: move-wide v2, v10
+000a: move v4, v12
+000c: move-object v6, v13
+000e: invoke-interface/range v0 ... v7, Lqf4;->l(Lsx4; D I Ljava/lang/Float; Ljava/lang/Integer; Ljava/lang/Float;)Lsf4;
+0014: move-result-object v8
+0016: return-object v8
+
+METHOD b ()V
+
+METHOD c ()Ltx4;
+
+METHOD d (I)V
+
+METHOD destroy ()V
+
+METHOD e (Luf4;)V
+
+METHOD g (Lsx4; Ljava/lang/String; Ljava/lang/String; Lkotlin/jvm/functions/Function0; Lkp5; Ljava/lang/Float; Ljava/lang/Float; Ljava/lang/Boolean; Ljava/lang/Object;)Luf4;
+
+METHOD h (Lsx4;)V
+
+METHOD i (I Lrgc; Lk5f; Lq5e; Lqm4;)V
+
+METHOD invalidate ()V
+
+METHOD j (Ljava/util/ArrayList;)V
+
+METHOD k ()Lsx4;
+
+METHOD l (Lsx4; D I Ljava/lang/Float; Ljava/lang/Integer; Ljava/lang/Float;)Lsf4;
+
+METHOD m (Lsx4; Z)V
+
+METHOD n (Ljava/util/List; Ljava/lang/Integer; Ljava/lang/Integer;)Lvf4;
+
+METHOD o ()V
+
+METHOD p (Lvf4;)V
+
+METHOD q (Lsf4;)V

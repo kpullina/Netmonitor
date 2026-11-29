@@ -1,0 +1,146 @@
+classes.dex Lpn0;
+
+METHOD <clinit> ()V
+0000: new-instance v0, Lho4;
+0004: const/16 v1, 100
+0008: const/16 v2, 999
+000c: const/4 v3, 1
+000e: invoke-direct v0, v1, v2, v3, Lfo4;-><init>(I I I)V
+0014: sput-object v0, Lpn0;->f Lho4;
+0018: new-instance v0, Lho4;
+001c: const/16 v1, 32767
+0020: const/4 v2, 0
+0022: invoke-direct v0, v2, v1, v3, Lfo4;-><init>(I I I)V
+0028: sput-object v0, Lpn0;->g Lho4;
+002c: new-instance v0, Lho4;
+0030: const v1, 16777215
+0036: invoke-direct v0, v2, v1, v3, Lfo4;-><init>(I I I)V
+003c: sput-object v0, Lpn0;->h Lho4;
+0040: new-instance v0, Llc5;
+0044: const-wide/16 v1, 0
+0048: const-wide v3, 68719476735
+0052: invoke-direct v0, v1, v2, v3, v4, Llc5;-><init>(J J)V
+0058: sput-object v0, Lpn0;->i Llc5;
+005c: return-void 
+
+METHOD <init> (Ld57; I I I J)V
+0000: invoke-direct v0, Ljava/lang/Object;-><init>()V
+0006: iput-object v1, v0, Lpn0;->a Ld57;
+000a: iput v2, v0, Lpn0;->b I
+000e: iput v3, v0, Lpn0;->c I
+0012: iput v4, v0, Lpn0;->d I
+0016: iput-wide v5, v0, Lpn0;->e J
+001a: return-void 
+
+METHOD a ()Z
+0000: sget-object v0, Lpn0;->f Lho4;
+0004: iget v1, v0, Lfo4;->b I
+0008: iget v0, v0, Lfo4;->c I
+000c: iget v2, v7, Lpn0;->b I
+0010: if-gt v1, v2, +032h
+0014: if-gt v2, v0, +030h
+0018: sget-object v0, Lpn0;->g Lho4;
+001c: iget v1, v0, Lfo4;->b I
+0020: iget v0, v0, Lfo4;->c I
+0024: iget v2, v7, Lpn0;->c I
+0028: if-gt v1, v2, +026h
+002c: if-gt v2, v0, +024h
+0030: sget-object v0, Lpn0;->h Lho4;
+0034: iget v1, v0, Lfo4;->b I
+0038: iget v0, v0, Lfo4;->c I
+003c: iget v2, v7, Lpn0;->d I
+0040: if-gt v1, v2, +01ah
+0044: if-gt v2, v0, +018h
+0048: sget-object v0, Lpn0;->i Llc5;
+004c: invoke-virtual v0, Llc5;->c()J
+0052: move-result-wide v1
+0054: invoke-virtual v0, Llc5;->d()J
+005a: move-result-wide v3
+005c: iget-wide v5, v7, Lpn0;->e J
+0060: cmp-long v7, v1, v5
+0064: if-gtz v7, +008h
+0068: cmp-long v7, v5, v3
+006c: if-gtz v7, +004h
+0070: const/4 v7, 1
+0072: return v7
+0074: const/4 v7, 0
+0076: return v7
+
+METHOD equals (Ljava/lang/Object;)Z
+0000: const/4 v0, 1
+0002: if-ne v5, v6, +003h
+0006: return v0
+0008: instance-of v1, v6, Lpn0;
+000c: const/4 v2, 0
+000e: if-nez v1, +003h
+0012: return v2
+0014: check-cast v6, Lpn0;
+0018: iget-object v1, v5, Lpn0;->a Ld57;
+001c: iget-object v3, v6, Lpn0;->a Ld57;
+0020: if-eq v1, v3, +003h
+0024: return v2
+0026: iget v1, v5, Lpn0;->b I
+002a: iget v3, v6, Lpn0;->b I
+002e: if-eq v1, v3, +003h
+0032: return v2
+0034: iget v1, v5, Lpn0;->c I
+0038: iget v3, v6, Lpn0;->c I
+003c: if-eq v1, v3, +003h
+0040: return v2
+0042: iget v1, v5, Lpn0;->d I
+0046: iget v3, v6, Lpn0;->d I
+004a: if-eq v1, v3, +003h
+004e: return v2
+0050: iget-wide v3, v5, Lpn0;->e J
+0054: iget-wide v5, v6, Lpn0;->e J
+0058: cmp-long v5, v3, v5
+005c: if-eqz v5, +003h
+0060: return v2
+0062: return v0
+
+METHOD hashCode ()I
+0000: iget-object v0, v3, Lpn0;->a Ld57;
+0004: if-nez v0, +004h
+0008: const/4 v0, 0
+000a: goto +5h
+000c: invoke-virtual v0, Ljava/lang/Object;->hashCode()I
+0012: move-result v0
+0014: const/16 v1, 31
+0018: mul-int/2addr v0, v1
+001a: iget v2, v3, Lpn0;->b I
+001e: invoke-static v2, v0, v1, Llr3;->b(I I I)I
+0024: move-result v0
+0026: iget v2, v3, Lpn0;->c I
+002a: invoke-static v2, v0, v1, Llr3;->b(I I I)I
+0030: move-result v0
+0032: iget v2, v3, Lpn0;->d I
+0036: invoke-static v2, v0, v1, Llr3;->b(I I I)I
+003c: move-result v0
+003e: iget-wide v1, v3, Lpn0;->e J
+0042: invoke-static v1, v2, Ljava/lang/Long;->hashCode(J)I
+0048: move-result v3
+004a: add-int/2addr v3, v0
+004c: return v3
+
+METHOD toString ()Ljava/lang/String;
+0000: new-instance v0, Ljava/lang/StringBuilder;
+0004: const-string v1, "CellData(radioType="
+0008: invoke-direct v0, v1, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+000e: iget-object v1, v5, Lpn0;->a Ld57;
+0012: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+0018: const-string v1, ", mcc="
+001c: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0022: iget v1, v5, Lpn0;->b I
+0026: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+002c: const-string v1, ", mnc="
+0030: invoke-virtual v0, v1, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+0036: const-string v1, ", lac="
+003a: const-string v2, ", cid="
+003e: iget v3, v5, Lpn0;->c I
+0042: iget v4, v5, Lpn0;->d I
+0046: invoke-static v3, v4, v1, v2, v0, Lfc1;->l(I I Ljava/lang/String; Ljava/lang/String; Ljava/lang/StringBuilder;)V
+004c: const-string v1, ")"
+0050: iget-wide v2, v5, Lpn0;->e J
+0054: invoke-static v2, v3, v1, v0, Llr3;->l(J Ljava/lang/String; Ljava/lang/StringBuilder;)Ljava/lang/String;
+005a: move-result-object v5
+005c: return-object v5

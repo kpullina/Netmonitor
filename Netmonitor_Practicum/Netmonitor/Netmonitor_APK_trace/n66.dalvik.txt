@@ -1,0 +1,188 @@
+classes3.dex Ln66;
+
+METHOD <clinit> ()V
+0000: new-instance v0, Ln66;
+0004: invoke-direct v0, Ljava/lang/Object;-><init>()V
+000a: sput-object v0, Ln66;->a Ln66;
+000e: new-instance v1, Let6;
+0012: const-string v2, "com.parizene.api.search.model.Network"
+0016: const/4 v3, 6
+0018: invoke-direct v1, v2, v0, v3, Let6;-><init>(Ljava/lang/String; Ls34; I)V
+001e: const-string v0, "mcc"
+0022: const/4 v2, 0
+0024: invoke-virtual v1, v0, v2, Let6;->j(Ljava/lang/String; Z)V
+002a: const-string v0, "mnc"
+002e: invoke-virtual v1, v0, v2, Let6;->j(Ljava/lang/String; Z)V
+0034: const-string v0, "country"
+0038: const/4 v3, 1
+003a: invoke-virtual v1, v0, v3, Let6;->j(Ljava/lang/String; Z)V
+0040: const-string v0, "name"
+0044: invoke-virtual v1, v0, v3, Let6;->j(Ljava/lang/String; Z)V
+004a: const-string v0, "cells"
+004e: invoke-virtual v1, v0, v2, Let6;->j(Ljava/lang/String; Z)V
+0054: const-string v0, "plmnId"
+0058: invoke-virtual v1, v0, v3, Let6;->j(Ljava/lang/String; Z)V
+005e: sput-object v1, Ln66;->descriptor Lyt7;
+0062: return-void 
+
+METHOD childSerializers ()[Llw4;
+0000: sget-object v4, Lq66;->g [Lmz4;
+0004: const/4 v0, 6
+0006: new-array v0, v0, [Llw4;
+000a: sget-object v1, Lko4;->a Lko4;
+000e: const/4 v2, 0
+0010: aput-object v1, v0, v2
+0014: const/4 v2, 1
+0016: aput-object v1, v0, v2
+001a: sget-object v1, Lbc8;->a Lbc8;
+001e: invoke-static v1, Lcr5;->D(Llw4;)Llw4;
+0024: move-result-object v2
+0026: const/4 v3, 2
+0028: aput-object v2, v0, v3
+002c: const/4 v2, 3
+002e: invoke-static v1, Lcr5;->D(Llw4;)Llw4;
+0034: move-result-object v3
+0036: aput-object v3, v0, v2
+003a: const/4 v2, 4
+003c: aget-object v4, v4, v2
+0040: invoke-interface v4, Lmz4;->getValue()Ljava/lang/Object;
+0046: move-result-object v4
+0048: aput-object v4, v0, v2
+004c: const/4 v4, 5
+004e: invoke-static v1, Lcr5;->D(Llw4;)Llw4;
+0054: move-result-object v1
+0056: aput-object v1, v0, v4
+005a: return-object v0
+
+METHOD deserialize (Lgl1;)Ljava/lang/Object;
+0000: invoke-virtual v15, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0006: sget-object v14, Ln66;->descriptor Lyt7;
+000a: invoke-interface v15, v14, Lgl1;->b(Lyt7;)Ly31;
+0010: move-result-object v15
+0012: sget-object v0, Lq66;->g [Lmz4;
+0016: const/4 v1, 1
+0018: const/4 v2, 0
+001a: const/4 v3, 0
+001c: move v4, v1
+001e: move v6, v2
+0020: move v7, v6
+0022: move v8, v7
+0024: move-object v9, v3
+0026: move-object v10, v9
+0028: move-object v11, v10
+002a: move-object v12, v11
+002c: if-eqz v4, +057h
+0030: invoke-interface v15, v14, Ly31;->w(Lyt7;)I
+0036: move-result v5
+0038: packed-switch v5, +000005ah
+003e: invoke-static v5, Lpe6;->f(I)V
+0044: return-object v3
+0046: sget-object v5, Lbc8;->a Lbc8;
+004a: const/4 v13, 5
+004c: invoke-interface v15, v14, v13, v5, v12, Ly31;->o(Lyt7; I Llw4; Ljava/lang/Object;)Ljava/lang/Object;
+0052: move-result-object v5
+0054: move-object v12, v5
+0056: check-cast v12, Ljava/lang/String;
+005a: or-int/lit8 v6, v6, 32
+005e: goto -19h
+0060: const/4 v5, 4
+0062: aget-object v13, v0, v5
+0066: invoke-interface v13, Lmz4;->getValue()Ljava/lang/Object;
+006c: move-result-object v13
+006e: check-cast v13, Llw4;
+0072: invoke-interface v15, v14, v5, v13, v11, Ly31;->y(Lyt7; I Llw4; Ljava/lang/Object;)Ljava/lang/Object;
+0078: move-result-object v5
+007a: move-object v11, v5
+007c: check-cast v11, Ljava/util/List;
+0080: or-int/lit8 v6, v6, 16
+0084: goto -2ch
+0086: sget-object v5, Lbc8;->a Lbc8;
+008a: const/4 v13, 3
+008c: invoke-interface v15, v14, v13, v5, v10, Ly31;->o(Lyt7; I Llw4; Ljava/lang/Object;)Ljava/lang/Object;
+0092: move-result-object v5
+0094: move-object v10, v5
+0096: check-cast v10, Ljava/lang/String;
+009a: or-int/lit8 v6, v6, 8
+009e: goto -39h
+00a0: sget-object v5, Lbc8;->a Lbc8;
+00a4: const/4 v13, 2
+00a6: invoke-interface v15, v14, v13, v5, v9, Ly31;->o(Lyt7; I Llw4; Ljava/lang/Object;)Ljava/lang/Object;
+00ac: move-result-object v5
+00ae: move-object v9, v5
+00b0: check-cast v9, Ljava/lang/String;
+00b4: or-int/lit8 v6, v6, 4
+00b8: goto -46h
+00ba: invoke-interface v15, v14, v1, Ly31;->m(Lyt7; I)I
+00c0: move-result v8
+00c2: or-int/lit8 v6, v6, 2
+00c6: goto -4dh
+00c8: invoke-interface v15, v14, v2, Ly31;->m(Lyt7; I)I
+00ce: move-result v7
+00d0: or-int/lit8 v6, v6, 1
+00d4: goto -54h
+00d6: move v4, v2
+00d8: goto -56h
+00da: invoke-interface v15, v14, Ly31;->a(Lyt7;)V
+00e0: new-instance v5, Lq66;
+00e4: invoke-direct/range v5 ... v12, Lq66;-><init>(I I I Ljava/lang/String; Ljava/lang/String; Ljava/util/List; Ljava/lang/String;)V
+00ea: return-object v5
+00ec: packed-switch-payload -1 0 1 2 3 4 5
+
+METHOD getDescriptor ()Lyt7;
+0000: sget-object v0, Ln66;->descriptor Lyt7;
+0004: return-object v0
+
+METHOD serialize (Lqf3; Ljava/lang/Object;)V
+0000: check-cast v8, Lq66;
+0004: invoke-virtual v7, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+000a: invoke-virtual v8, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+0010: sget-object v6, Ln66;->descriptor Lyt7;
+0014: invoke-interface v7, v6, Lqf3;->b(Lyt7;)Lz31;
+001a: move-result-object v7
+001c: sget-object v0, Lq66;->g [Lmz4;
+0020: iget v1, v8, Lq66;->a I
+0024: iget-object v2, v8, Lq66;->f Ljava/lang/String;
+0028: iget-object v3, v8, Lq66;->d Ljava/lang/String;
+002c: iget-object v4, v8, Lq66;->c Ljava/lang/String;
+0030: const/4 v5, 0
+0032: invoke-interface v7, v5, v1, v6, Lz31;->A(I I Lyt7;)V
+0038: const/4 v1, 1
+003a: iget v5, v8, Lq66;->b I
+003e: invoke-interface v7, v1, v5, v6, Lz31;->A(I I Lyt7;)V
+0044: const/4 v1, 2
+0046: invoke-interface v7, v6, v1, Lz31;->e(Lyt7; I)Z
+004c: move-result v5
+004e: if-eqz v5, +003h
+0052: goto +3h
+0054: if-eqz v4, +007h
+0058: sget-object v5, Lbc8;->a Lbc8;
+005c: invoke-interface v7, v6, v1, v5, v4, Lz31;->q(Lyt7; I Llw4; Ljava/lang/Object;)V
+0062: const/4 v1, 3
+0064: invoke-interface v7, v6, v1, Lz31;->e(Lyt7; I)Z
+006a: move-result v4
+006c: if-eqz v4, +003h
+0070: goto +3h
+0072: if-eqz v3, +007h
+0076: sget-object v4, Lbc8;->a Lbc8;
+007a: invoke-interface v7, v6, v1, v4, v3, Lz31;->q(Lyt7; I Llw4; Ljava/lang/Object;)V
+0080: const/4 v1, 4
+0082: aget-object v0, v0, v1
+0086: invoke-interface v0, Lmz4;->getValue()Ljava/lang/Object;
+008c: move-result-object v0
+008e: check-cast v0, Llw4;
+0092: iget-object v8, v8, Lq66;->e Ljava/util/List;
+0096: invoke-interface v7, v6, v1, v0, v8, Lz31;->k(Lyt7; I Llw4; Ljava/lang/Object;)V
+009c: const/4 v8, 5
+009e: invoke-interface v7, v6, v8, Lz31;->e(Lyt7; I)Z
+00a4: move-result v0
+00a6: if-eqz v0, +003h
+00aa: goto +3h
+00ac: if-eqz v2, +007h
+00b0: sget-object v0, Lbc8;->a Lbc8;
+00b4: invoke-interface v7, v6, v8, v0, v2, Lz31;->q(Lyt7; I Llw4; Ljava/lang/Object;)V
+00ba: invoke-interface v7, v6, Lz31;->a(Lyt7;)V
+00c0: return-void 
+
+METHOD typeParametersSerializers ()[Llw4;
+0000: sget-object v0, Lm57;->k [Llw4;
+0004: return-object v0

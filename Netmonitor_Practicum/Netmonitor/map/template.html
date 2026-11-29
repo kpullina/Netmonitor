@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>Netmonitor · Карта сот</title>
+
+    <style>
+        @@leaflet_css@@
+    </style>
+
+    <style>
+        :root {
+            --rose-dark: #963d64;
+            --rose-main: #d86894;
+            --rose-light: #efacc5;
+            --rose-pale: #fff2f7;
+            --rose-card: #fffafd;
+            --rose-border: #edbfd1;
+            --text-main: #54263b;
+            --text-muted: #82556a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--rose-pale);
+            color: var(--text-main);
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        header {
+            min-height: 88px;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            flex-wrap: wrap;
+            color: #ffffff;
+            background:
+                linear-gradient(
+                    135deg,
+                    #8f355d 0%,
+                    #c65380 55%,
+                    #e88bae 100%
+                );
+            box-shadow:
+                0 3px 14px
+                rgba(109, 38, 69, 0.25);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        small {
+            font-size: 12px;
+        }
+
+        #counts {
+            margin-top: 5px;
+            color: #ffe7f0;
+        }
+
+        form {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        input,
+        button,
+        select {
+            min-height: 38px;
+            padding: 8px 11px;
+            border: 1px solid var(--rose-border);
+            border-radius: 7px;
+            background: #ffffff;
+            color: var(--text-main);
+            font: inherit;
+            outline: none;
+        }
+
+        input {
+            min-width: 230px;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--rose-main);
+            box-shadow:
+                0 0 0 3px
+                rgba(216, 104, 148, 0.18);
+        }
+
+        button {
+            border-color: #ffffff;
+            background: #ffffff;
+            color: var(--rose-dark);
+            font-weight: 650;
+            cursor: pointer;
+            transition:
+                background 0.15s ease,
+                color 0.15s ease,
+                transform 0.15s ease;
+        }
+
+        button:hover {
+            background: #ffe5ef;
+            color: #7e2f52;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        #map {
+            height: calc(100dvh - 88px);
+            background: #f8edf2;
+        }
+
+        .point {
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            background: var(--rose-main);
+            color: #ffffff;
+            box-shadow:
+                0 2px 7px
+                rgba(99, 35, 64, 0.45),
+                0 0 0 3px
+                rgba(216, 104, 148, 0.18);
+            font:
+                bold 11px/20px
+                Arial,
+                sans-serif;
+            text-align: center;
+        }
+
+        .point.measured {
+            background: #9d315e;
+            box-shadow:
+                0 2px 8px
+                rgba(90, 27, 56, 0.55),
+                0 0 0 4px
+                rgba(157, 49, 94, 0.20);
+        }
+
+        .legend {
+            padding: 10px 13px;
+            border: 1px solid var(--rose-border);
+            border-radius: 7px;
+            background: rgba(255, 250, 253, 0.96);
+            color: var(--text-main);
+            box-shadow:
+                0 3px 12px
+                rgba(97, 38, 63, 0.16);
+            line-height: 1.7;
+        }
+
+        .legend span {
+            display: inline-block;
+            width: 11px;
+            height: 11px;
+            margin-right: 6px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background: var(--rose-main);
+            box-shadow:
+                0 0 0 1px
+                var(--rose-border);
+        }
+
+        .legend span:nth-of-type(2) {
+            background: #9d315e;
+        }
+
+        .popup {
+            min-width: 235px;
+            color: var(--text-main);
+        }
+
+        .popup h2 {
+            margin: 0 0 10px;
+            padding-bottom: 7px;
+            border-bottom:
+                2px solid #f0bdd0;
+            color: var(--rose-dark);
+            font-size: 17px;
+        }
+
+        .popup dl {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 5px 15px;
+            margin: 10px 0;
+        }
+
+        .popup dt {
+            color: var(--text-muted);
+        }
+
+        .popup dd {
+            margin: 0;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+
+        .popup small {
+            display: block;
+            margin-top: 6px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .popup select {
+            width: 100%;
+            max-width: 245px;
+            margin-bottom: 6px;
+            border-color: var(--rose-border);
+            background: var(--rose-pale);
+        }
+
+        .street-label {
+            color: #8c6071;
+            white-space: nowrap;
+            pointer-events: none;
+            font:
+                12px
+                "Segoe UI",
+                sans-serif;
+            text-shadow:
+                -1px -1px 0 #fffafd,
+                1px -1px 0 #fffafd,
+                -1px 1px 0 #fffafd,
+                1px 1px 0 #fffafd;
+        }
+
+        .leaflet-popup-content-wrapper,
+        .leaflet-popup-tip {
+            background: var(--rose-card);
+        }
+
+        .leaflet-popup-content-wrapper {
+            border:
+                1px solid
+                var(--rose-border);
+            border-radius: 10px;
+            box-shadow:
+                0 5px 20px
+                rgba(93, 33, 59, 0.28);
+        }
+
+        .leaflet-popup-close-button {
+            color:
+                var(--rose-dark)
+                !important;
+        }
+
+        .leaflet-control-zoom a {
+            background:
+                var(--rose-card)
+                !important;
+            color:
+                var(--rose-dark)
+                !important;
+            border-color:
+                var(--rose-border)
+                !important;
+        }
+
+        .leaflet-control-zoom a:hover {
+            background:
+                #ffe1ec
+                !important;
+        }
+
+        .leaflet-control-attribution {
+            background:
+                rgba(255, 247, 251, 0.90)
+                !important;
+            color: var(--text-muted);
+        }
+
+        .leaflet-control-attribution a {
+            color: var(--rose-dark);
+        }
+
+        .leaflet-tooltip {
+            border-color: var(--rose-border);
+            background: var(--rose-card);
+            color: var(--text-main);
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                min-height: 128px;
+                padding: 9px 12px;
+                gap: 8px;
+            }
+
+            form {
+                width: 100%;
+                margin: 0;
+                flex-wrap: wrap;
+            }
+
+            #map {
+                height:
+                    calc(100dvh - 128px);
+            }
+
+            input {
+                min-width: 0;
+                width: 160px;
+            }
+
+            button {
+                min-height: 34px;
+                padding: 6px 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div>
+            <h1>Карта сот</h1>
+
+            <div
+                id="counts"
+                role="status"
+            ></div>
+        </div>
+
+        <form id="search">
+            <input
+                id="query"
+                aria-label="Адрес или Cell ID"
+                placeholder="Адрес или Cell ID"
+            >
+
+            <button type="submit">
+                Найти
+            </button>
+
+            <button
+                type="button"
+                id="reset"
+            >
+                Москва
+            </button>
+
+            <button
+                type="button"
+                id="verified"
+            >
+                Ярцево
+            </button>
+        </form>
+    </header>
+
+    <main
+        id="map"
+        aria-label="Интерактивная карта"
+    ></main>
+
+    <script>
+        @@leaflet_js@@
+    </script>
+
+    <script>
+        const cells = @@cells@@;
+        const base = @@streets@@;
+        const total = @@count@@;
+
+        const map = L.map(
+            "map",
+            {
+                preferCanvas: true,
+                fadeAnimation: false,
+                minZoom: 4,
+                maxZoom: 19,
+                attributionControl: false
+            }
+        ).setView(
+            [55.75, 37.62],
+            11
+        );
+
+        L.control.attribution(
+            {
+                prefix: false
+            }
+        )
+        .addAttribution(
+            "© <a href=\"https://www.openstreetmap.org/copyright\">" +
+            "OpenStreetMap</a> · ODbL"
+        )
+        .addTo(map);
+
+        L.control.scale(
+            {
+                imperial: false
+            }
+        ).addTo(map);
+
+        const mapLayers = [
+            [
+                "river",
+                "#d98caf",
+                5
+            ],
+            [
+                "road",
+                "#e8c7d4",
+                1.5
+            ],
+            [
+                "major",
+                "#cf789c",
+                2.4
+            ]
+        ];
+
+        for (
+            const [
+                key,
+                color,
+                weight
+            ] of mapLayers
+        ) {
+            L.polyline(
+                base.roads[key],
+                {
+                    color: color,
+                    weight: weight,
+                    interactive: false,
+                    smoothFactor: 1.3
+                }
+            ).addTo(map);
+        }
+
+        const labels = L.layerGroup()
+            .addTo(map);
+
+        function drawLabels() {
+            labels.clearLayers();
+
+            const zoom = map.getZoom();
+            const bounds = map.getBounds();
+            const used = new Set();
+
+            const availableLabels =
+                zoom >= 13
+                    ? base.streets
+                    : base.labels;
+
+            for (
+                const [
+                    latitude,
+                    longitude,
+                    name
+                ] of availableLabels
+            ) {
+                const coordinates = [
+                    latitude,
+                    longitude
+                ];
+
+                if (
+                    !bounds.contains(coordinates)
+                ) {
+                    continue;
+                }
+
+                const point =
+                    map.latLngToContainerPoint(
+                        coordinates
+                    );
+
+                const cellKey =
+                    Math.floor(point.x / 152) +
+                    "," +
+                    Math.floor(point.y / 48);
+
+                if (used.has(cellKey)) {
+                    continue;
+                }
+
+                used.add(cellKey);
+
+                const label =
+                    document.createElement(
+                        "span"
+                    );
+
+                label.textContent = name;
+
+                L.marker(
+                    coordinates,
+                    {
+                        interactive: false,
+                        keyboard: false,
+                        zIndexOffset: -2000,
+                        icon: L.divIcon(
+                            {
+                                className:
+                                    "street-label",
+                                html: label,
+                                iconSize: [1, 1]
+                            }
+                        )
+                    }
+                ).addTo(labels);
+            }
+        }
+
+        map.on(
+            "moveend zoomend",
+            drawLabels
+        );
+
+        const markers = L.layerGroup()
+            .addTo(map);
+
+        const legend = L.control(
+            {
+                position: "bottomleft"
+            }
+        );
+
+        legend.onAdd = function () {
+            const element =
+                L.DomUtil.create(
+                    "div",
+                    "legend"
+                );
+
+            element.innerHTML =
+                "<span></span> По адресу дома<br>" +
+                "<span></span> Координаты из источника";
+
+            return element;
+        };
+
+        legend.addTo(map);
+
+        function createElement(
+            tag,
+            text
+        ) {
+            const element =
+                document.createElement(tag);
+
+            element.textContent =
+                text || "";
+
+            return element;
+        }
+
+        function createPopup(rows) {
+            const box =
+                createElement("div", "");
+
+            box.className = "popup";
+
+            const title =
+                createElement("h2", "");
+
+            box.append(title);
+
+            const selector =
+                createElement("select", "");
+
+            selector.setAttribute(
+                "aria-label",
+                "Сота на этой точке"
+            );
+
+            rows.forEach(
+                function (row, index) {
+                    selector.add(
+                        new Option(
+                            "Cell ID " +
+                            row[7] +
+                            " · " +
+                            row[4] +
+                            "/" +
+                            row[5],
+                            index
+                        )
+                    );
+                }
+            );
+
+            if (rows.length > 1) {
+                box.append(selector);
+            }
+
+            const fields =
+                createElement("dl", "");
+
+            const note =
+                createElement("small", "");
+
+            const source =
+                createElement("small", "");
+
+            box.append(
+                fields,
+                note,
+                source
+            );
+
+            function update() {
+                const selectedIndex =
+                    Number(
+                        selector.value
+                    ) || 0;
+
+                const row =
+                    rows[selectedIndex];
+
+                title.textContent =
+                    row[9];
+
+                fields.replaceChildren();
+
+                const networkName = {
+                    G: "GSM",
+                    W: "UMTS",
+                    L: "LTE",
+                    N: "5G NR"
+                }[row[8]] || "Не указана";
+
+                const values = [
+                    [
+                        "MCC",
+                        row[4]
+                    ],
+                    [
+                        "MNC",
+                        row[5]
+                    ],
+                    [
+                        "LAC / TAC",
+                        row[6]
+                    ],
+                    [
+                        "Cell ID",
+                        row[7]
+                    ],
+                    [
+                        "Сеть",
+                        networkName
+                    ],
+                    [
+                        "Широта",
+                        row[0].toFixed(6)
+                    ],
+                    [
+                        "Долгота",
+                        row[1].toFixed(6)
+                    ]
+                ];
+
+                for (
+                    const [
+                        label,
+                        value
+                    ] of values
+                ) {
+                    fields.append(
+                        createElement(
+                            "dt",
+                            label
+                        ),
+                        createElement(
+                            "dd",
+                            String(value)
+                        )
+                    );
+                }
+
+                note.textContent =
+                    row[3];
+
+                source.textContent =
+                    row[10] +
+                    " · строка " +
+                    row[11];
+            }
+
+            selector.onchange = update;
+            update();
+
+            return box;
+        }
+
+        const counts =
+            document.getElementById(
+                "counts"
+            );
+
+        const query =
+            document.getElementById(
+                "query"
+            );
+
+        function plot(
+            filteredCells,
+            zoomToMarkers
+        ) {
+            markers.clearLayers();
+
+            const groups = new Map();
+            const coordinates = [];
+
+            for (
+                const row of filteredCells
+            ) {
+                const key =
+                    row[0] +
+                    "," +
+                    row[1];
+
+                if (!groups.has(key)) {
+                    groups.set(
+                        key,
+                        []
+                    );
+                }
+
+                groups.get(key).push(row);
+            }
+
+            for (
+                const rows of groups.values()
+            ) {
+                const row = rows[0];
+
+                const coordinatesPair = [
+                    row[0],
+                    row[1]
+                ];
+
+                coordinates.push(
+                    coordinatesPair
+                );
+
+                const marker =
+                    L.marker(
+                        coordinatesPair,
+                        {
+                            title:
+                                row[9] +
+                                " · " +
+                                rows.length,
+
+                            icon: L.divIcon(
+                                {
+                                    className:
+                                        "point" +
+                                        (
+                                            row[2] === "file"
+                                                ? " measured"
+                                                : ""
+                                        ),
+
+                                    html:
+                                        String(
+                                            rows.length
+                                        ),
+
+                                    iconSize:
+                                        [24, 24],
+
+                                    iconAnchor:
+                                        [12, 12]
+                                }
+                            )
+                        }
+                    );
+
+                marker.bindPopup(
+                    function () {
+                        return createPopup(rows);
+                    },
+                    {
+                        minWidth: 235,
+                        maxHeight: 350
+                    }
+                );
+
+                markers.addLayer(marker);
+            }
+
+            counts.textContent =
+                "Сот на карте: " +
+                filteredCells.length +
+                " · Точек: " +
+                groups.size +
+                " · Без координат в исходной выборке: " +
+                (total - cells.length);
+
+            if (
+                zoomToMarkers &&
+                coordinates.length
+            ) {
+                map.fitBounds(
+                    coordinates,
+                    {
+                        padding: [46, 46],
+                        maxZoom: 15,
+                        animate: false
+                    }
+                );
+
+                if (groups.size === 1) {
+                    markers
+                        .getLayers()[0]
+                        .openPopup();
+                }
+            }
+
+            if (!coordinates.length) {
+                counts.textContent +=
+                    " · Подходящие точки не найдены";
+            }
+
+            drawLabels();
+        }
+
+        function searchCells() {
+            const searchText =
+                query.value
+                    .trim()
+                    .toLocaleLowerCase("ru");
+
+            const filtered =
+                cells.filter(
+                    function (row) {
+                        const description =
+                            row[9]
+                                .toLocaleLowerCase(
+                                    "ru"
+                                );
+
+                        return (
+                            description.includes(
+                                searchText
+                            ) ||
+                            String(row[7]) ===
+                                searchText
+                        );
+                    }
+                );
+
+            plot(
+                filtered,
+                true
+            );
+        }
+
+        document
+            .getElementById("search")
+            .onsubmit =
+                function (event) {
+                    event.preventDefault();
+                    searchCells();
+                };
+
+        document
+            .getElementById("verified")
+            .onclick =
+                function () {
+                    query.value = "Ярцево";
+                    searchCells();
+                };
+
+        document
+            .getElementById("reset")
+            .onclick =
+                function () {
+                    query.value = "";
+
+                    plot(
+                        cells,
+                        false
+                    );
+
+                    map.setView(
+                        [55.75, 37.62],
+                        11
+                    );
+                };
+
+        plot(
+            cells,
+            false
+        );
+
+        if (
+            cells.length &&
+            !cells.some(
+                function (row) {
+                    return map
+                        .getBounds()
+                        .contains(
+                            [
+                                row[0],
+                                row[1]
+                            ]
+                        );
+                }
+            )
+        ) {
+            plot(
+                cells,
+                true
+            );
+        }
+    </script>
+</body>
+</html>
